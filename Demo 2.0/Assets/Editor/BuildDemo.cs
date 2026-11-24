@@ -82,6 +82,9 @@ public static class BuildDemo
         }
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
 
+        // 1b. the template materials for clear glass and cut-out card faces (their shader variants must be in the build)
+        PropMaterials.Ensure();
+
         // 2. the shaders the game finds by name must be in the build
         var graphics = AssetDatabase.LoadAssetAtPath<Object>("ProjectSettings/GraphicsSettings.asset");
         if (graphics != null)

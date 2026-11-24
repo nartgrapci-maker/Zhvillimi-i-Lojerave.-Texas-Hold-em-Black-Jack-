@@ -104,12 +104,86 @@ public partial class Game3D
         Bx(p, PrimitiveType.Sphere, x, baseY + 0.8f * s, z - 0.56f * s, 0.7f * s, 0.7f * s, 0.04f, dark, "Gate");
     }
 
+    static readonly Dictionary<int, Mesh[]> _mountainMeshes = new Dictionary<int, Mesh[]>();
+
+    /// <summary>
+    /// A faceted mountain: an irregular cone with a ridged outline and an off-centre peak, flat shaded so every face
+    /// catches the light, with a snow cap above about two thirds of its height. About as tall and wide as the old
+    /// tilted-square mountains it replaces, so the maps keep their skylines.
+    /// </summary>
     static void Mountain(Transform p, float x, float z, float size, Color color, bool snow)
     {
-        Tilted(p, PrimitiveType.Cube, x, 0f, z, size, size, 6f, 45f, Mats.Lit(color, 0.05f), "Mountain");
-        if (!snow) return;
-        float c = size * 0.34f;
-        Tilted(p, PrimitiveType.Cube, x, 0.7071f * (size - c), z - 0.25f, c, c, 6.4f, 45f, Mats.Lit(new Color(0.92f, 0.94f, 0.98f), 0.1f), "Snow");
+        int variant = Mathf.Abs(Mathf.RoundToInt(x * 7.3f + z * 3.1f)) % 6;
+        int key = variant * 2 + (snow ? 1 : 0);
+        Mesh[] m;
+        if (!_mountainMeshes.TryGetValue(key, out m) || m[0] == null) { m = BuildMountain(variant, snow); _mountainMeshes[key] = m; }
+        float h = size * 0.7071f;
+        for (int i = 0; i < m.Length; i++)
+        {
+            if (m[i] == null) continue;
+            var go = new GameObject(i == 0 ? "Mountain" : "Snow");
+            go.transform.SetParent(p, false);
+            go.transform.localPosition = new Vector3(x, 0f, z);
+            go.transform.localScale = new Vector3(size * 0.78f, h, size * 0.55f);
+            go.AddComponent<MeshFilter>().sharedMesh = m[i];
+            Renderer r = go.AddComponent<MeshRenderer>();
+            r.sharedMaterial = i == 0 ? Mats.Lit(color, 0.05f) : Mats.Lit(new Color(0.90f, 0.92f, 0.97f), 0.15f);
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            r.receiveShadows = false;
+        }
+    }
+
+    /// <summary>A unit mountain (radius 1, height 1): [rock, snow or null], flat shaded.</summary>
+    static Mesh[] BuildMountain(int variant, bool snow)
+    {
+        const int Seg = 18, Rings = 6;
+        var rnd = new System.Random(4711 + variant * 97);
+        float peakX = (float)(rnd.NextDouble() - 0.5) * 0.35f, peakZ = (float)(rnd.NextDouble() - 0.5) * 0.2f;
+        var pts = new Vector3[Rings + 1, Seg];
+        float[] bump = new float[Seg];
+        for (int j = 0; j < Seg; j++) bump[j] = 0.75f + (float)rnd.NextDouble() * 0.5f;
+        for (int i = 0; i <= Rings; i++)
+        {
+            float t = i / (float)Rings;
+            for (int j = 0; j < Seg; j++)
+            {
+                float a = j * Mathf.PI * 2f / Seg;
+                float r = Mathf.Pow(1f - t, 1.25f) * Mathf.Lerp(bump[j], 1f, t * 0.4f) * (0.9f + (float)rnd.NextDouble() * 0.2f);
+                if (i == Rings) r = 0.02f;
+                float y = t + (i > 0 && i < Rings ? (float)(rnd.NextDouble() - 0.5) * 0.06f : 0f);
+                pts[i, j] = new Vector3(Mathf.Cos(a) * r + peakX * t, y, Mathf.Sin(a) * r + peakZ * t);
+            }
+        }
+        var rock = new List<Vector3>(); var snowV = new List<Vector3>();
+        float line = 0.66f + (float)rnd.NextDouble() * 0.06f;
+        System.Action<Vector3, Vector3, Vector3> tri = (a, b, c) =>
+        {
+            float cy = (a.y + b.y + c.y) / 3f;
+            float jag = Mathf.Sin((a.x + c.z) * 23f) * 0.05f;
+            var list = snow && cy > line + jag ? snowV : rock;
+            list.Add(a); list.Add(b); list.Add(c);
+        };
+        for (int i = 0; i < Rings; i++)
+            for (int j = 0; j < Seg; j++)
+            {
+                int k = (j + 1) % Seg;
+                tri(pts[i, j], pts[i + 1, j], pts[i, k]);
+                tri(pts[i, k], pts[i + 1, j], pts[i + 1, k]);
+            }
+        return new[] { FlatMesh("MountainRock", rock), snow ? FlatMesh("MountainSnow", snowV) : null };
+    }
+
+    static Mesh FlatMesh(string name, List<Vector3> v)
+    {
+        if (v.Count == 0) return null;
+        var idx = new int[v.Count];
+        for (int i = 0; i < idx.Length; i++) idx[i] = i;
+        var m = new Mesh { name = name };
+        m.SetVertices(v);
+        m.SetTriangles(idx, 0);
+        m.RecalculateNormals();          // every triangle has its own vertices: flat facets
+        m.RecalculateBounds();
+        return m;
     }
 
     /// <summary>A pine: a trunk and three stacked cones.</summary>
@@ -208,64 +282,41 @@ public partial class Game3D
         // the floor (its material changes with the map) and the rug under the table
         _floorR = Prim.Make(PrimitiveType.Quad, w, new Vector3(0f, 0f, 8f), new Vector3(90f, 90f, 1f), Mats.Lit(new Color(0.1f, 0.06f, 0.07f), 0.15f), "Floor").GetComponent<Renderer>();
         _floorR.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-        GameObject rug = Prim.FlatQuad(w, new Vector3(0f, 0.012f, 0.2f), 11.5f, 11.5f, new Color(0.66f, 0.64f, 0.64f), Theme.Rug, true);
+        // the rug is muted so it frames the table without pulling the eye
+        GameObject rug = Prim.FlatQuad(w, new Vector3(0f, 0.012f, 0.2f), 8.4f, 8.4f, new Color(0.50f, 0.45f, 0.45f), Theme.Rug, true);
         rug.name = "Rug";
 
         // table: dark wood with a rounded edge, a kilim ring on the rim, felt with a gold eagle
         Material wood = Mats.Lit(new Color(0.20f, 0.12f, 0.07f), 0.3f);
         Material woodDark = Mats.Lit(new Color(0.16f, 0.09f, 0.06f), 0.45f);
-        Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.43f, 0f), new Vector3(0.9f, 0.43f, 0.9f), wood, "TableLeg");
-        Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.03f, 0f), new Vector3(2.4f, 0.03f, 2.4f), wood, "TableBase");
-        Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.86f, 0f), new Vector3(5.0f, 0.08f, 5.0f), woodDark, "TableRim");
-        Prim.Torus(w, new Vector3(0f, 0.86f, 0f), 2.5f, 0.085f, woodDark, "TableEdge");
-        Prim.FlatQuad(w, new Vector3(0f, 0.943f, 0f), 5.0f, 5.0f, Color.white, Theme.Ring, true).name = "RimKilim";
-        _feltR = Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.87f, 0f), new Vector3(4.5f, 0.08f, 4.5f), Mats.Lit(Theme.Look(-1).Felt, 0.1f), "TableFelt").GetComponent<Renderer>();
-        _feltInnerR = Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.872f, 0f), new Vector3(2.7f, 0.08f, 2.7f), Mats.Lit(Theme.Look(-1).FeltInner, 0.1f), "FeltInner").GetComponent<Renderer>();
-        Prim.FlatQuad(w, new Vector3(0f, 0.956f, -0.78f), 1.25f, 1.25f, new Color(Theme.Gold.r, Theme.Gold.g, Theme.Gold.b, 0.34f), Theme.Eagle, true).name = "FeltEagle";
+        // the turned wooden table (rail with a bullnose edge and a gold inlay, pedestal, plinth); primitives if the model is missing
+        bool tableModel = PropModels.Spawn("PokerTable", w, Vector3.zero, Quaternion.identity, new Vector3(TableScale, 1f, TableScale), TablePalette(wood, woodDark)) != null;
+        if (!tableModel)
+        {
+            Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.43f, 0f), new Vector3(0.6f, 0.43f, 0.6f), wood, "TableLeg");
+            Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.03f, 0f), new Vector3(1.5f, 0.03f, 1.5f), wood, "TableBase");
+            Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.86f, 0f), new Vector3(3.2f, 0.08f, 3.2f), woodDark, "TableRim");
+            Prim.Torus(w, new Vector3(0f, 0.86f, 0f), 1.6f, 0.085f, woodDark, "TableEdge");
+        }
+        Prim.FlatQuad(w, new Vector3(0f, tableModel ? 0.9445f : 0.943f, 0f), 3.2f, 3.2f, Color.white, Theme.Ring, true).name = "RimKilim";
+        _feltR = Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.87f, 0f), new Vector3(2.88f, 0.08f, 2.88f), Mats.Lit(Theme.Look(-1).Felt, 0.1f), "TableFelt").GetComponent<Renderer>();
+        _feltInnerR = Prim.Make(PrimitiveType.Cylinder, w, new Vector3(0f, 0.872f, 0f), new Vector3(1.72f, 0.08f, 1.72f), Mats.Lit(Theme.Look(-1).FeltInner, 0.1f), "FeltInner").GetComponent<Renderer>();
+        Prim.FlatQuad(w, new Vector3(0f, 0.954f, 0f), 1.25f, 1.25f, new Color(Theme.Gold.r, Theme.Gold.g, Theme.Gold.b, 0.34f), Theme.Eagle, true).name = "FeltEagle";
 
         // deck box at the dealer spot, with a small eagle on its lid
-        Prim.Make(PrimitiveType.Cube, w, new Vector3(DeckPos.x, TableTop + 0.05f, DeckPos.z), new Vector3(0.52f, 0.1f, 0.72f), Mats.Lit(Theme.DeepRed, 0.3f), "DeckBox");
-        Prim.FlatQuad(w, new Vector3(DeckPos.x, TableTop + 0.102f, DeckPos.z), 0.40f, 0.40f, Theme.Gold, Theme.Eagle, true).name = "DeckEagle";
+        Prim.Make(PrimitiveType.Cube, w, new Vector3(DeckPos.x, TableTop + 0.0375f, DeckPos.z), new Vector3(0.25f, 0.075f, 0.33f), Mats.Lit(Theme.DeepRed, 0.3f), "DeckBox");
+        Prim.FlatQuad(w, new Vector3(DeckPos.x, TableTop + 0.0765f, DeckPos.z), 0.19f, 0.19f, Theme.Gold, Theme.Eagle, true).name = "DeckEagle";
 
-        BuildTableDecor(w);
         BuildHabitProps(w);
+        BuildAtmosphere();
 
         _dyn = new GameObject("Dynamic");
         _dyn.transform.SetParent(w, false);
     }
 
-    /// <summary>Coffee and raki on the rim of the table, as a host would offer a guest.</summary>
-    void BuildTableDecor(Transform w)
+    static Dictionary<string, Material> TablePalette(Material wood, Material woodDark)
     {
-        Material porcelain = Mats.Lit(new Color(0.96f, 0.95f, 0.92f), 0.6f), coffee = Mats.Lit(new Color(0.12f, 0.06f, 0.03f), 0.7f);
-        Material copper = Mats.Lit(new Color(0.72f, 0.38f, 0.20f), 0.6f, 0.7f), gold = Mats.Lit(Theme.Gold, 0.6f, 0.6f);
-        Material glass = Mats.Lit(new Color(0.88f, 0.92f, 0.88f), 0.8f), raki = Mats.Lit(new Color(0.96f, 0.92f, 0.78f), 0.8f);
-
-        // a copper coffee pot (xhezve) and two small cups (filxhana) at the left of the far side
-        Vector3 c = new Vector3(-1.55f, TableTop + 0.0f, 1.55f);
-        Prim.Make(PrimitiveType.Cylinder, w, c + new Vector3(0f, 0.09f, 0f), new Vector3(0.14f, 0.09f, 0.14f), copper, "Xhezve");
-        Prim.Make(PrimitiveType.Cylinder, w, c + new Vector3(0f, 0.20f, 0f), new Vector3(0.075f, 0.03f, 0.075f), copper, "XhezveNeck");
-        Prim.Make(PrimitiveType.Cube, w, c + new Vector3(0.17f, 0.12f, 0f), new Vector3(0.20f, 0.025f, 0.025f), Mats.Lit(new Color(0.25f, 0.15f, 0.08f), 0.2f), "Handle");
-        for (int i = 0; i < 2; i++)
-        {
-            Vector3 q = new Vector3(-1.2f + i * 0.20f, TableTop, 1.78f - i * 0.18f);
-            Prim.Make(PrimitiveType.Cylinder, w, q + new Vector3(0f, 0.045f, 0f), new Vector3(0.065f, 0.045f, 0.065f), porcelain, "Cup");
-            Prim.Make(PrimitiveType.Cylinder, w, q + new Vector3(0f, 0.088f, 0f), new Vector3(0.056f, 0.004f, 0.056f), coffee, "Coffee");
-            Prim.Make(PrimitiveType.Cylinder, w, q + new Vector3(0f, 0.093f, 0f), new Vector3(0.068f, 0.004f, 0.068f), gold, "CupRim");
-            Prim.Make(PrimitiveType.Cylinder, w, q + new Vector3(0f, 0.004f, 0f), new Vector3(0.10f, 0.004f, 0.10f), gold, "Saucer");
-        }
-
-        // a bottle of raki and two small glasses at the right of the far side
-        Vector3 b = new Vector3(1.55f, TableTop, 1.5f);
-        Prim.Make(PrimitiveType.Cylinder, w, b + new Vector3(0f, 0.16f, 0f), new Vector3(0.065f, 0.16f, 0.065f), raki, "RakiBottle");
-        Prim.Make(PrimitiveType.Cylinder, w, b + new Vector3(0f, 0.38f, 0f), new Vector3(0.028f, 0.07f, 0.028f), glass, "RakiNeck");
-        Prim.Make(PrimitiveType.Cylinder, w, b + new Vector3(0f, 0.46f, 0f), new Vector3(0.032f, 0.015f, 0.032f), copper, "RakiCork");
-        for (int i = 0; i < 2; i++)
-        {
-            Vector3 q = b + new Vector3(0.26f + i * 0.14f, 0f, 0.20f - i * 0.16f);
-            Prim.Make(PrimitiveType.Cylinder, w, q + new Vector3(0f, 0.05f, 0f), new Vector3(0.04f, 0.05f, 0.04f), glass, "Glass");
-            Prim.Make(PrimitiveType.Cylinder, w, q + new Vector3(0f, 0.075f, 0f), new Vector3(0.035f, 0.02f, 0.035f), raki, "RakiFill");
-        }
+        return new Dictionary<string, Material> { { "Wood", wood }, { "WoodDark", woodDark }, { "Gold", Mats.Lit(Theme.Gold, 0.6f, 0.7f) } };
     }
 
     // ---------------------------------------------------------------------------------------
@@ -285,6 +336,7 @@ public partial class Game3D
         _back.transform.SetParent(_world.transform, false);
         Transform p = _back.transform;
         var rng = new System.Random(1000 + city);
+        ApplyMapAir(p, L);
 
         if (_cam != null) _cam.backgroundColor = L.Sky;
         _feltR.sharedMaterial = Mats.Lit(L.Felt, 0.1f);
@@ -344,14 +396,7 @@ public partial class Game3D
 
     void BuildFace(Transform p, Theme.CityLook L, System.Random rng)
     {
-        // the sky
-        if (L.Style != 0)
-        {
-            Texture2D sky;
-            if (!_skyCache.TryGetValue(L.Style, out sky) || sky == null) { sky = Theme.Sky(L.Sky, L.SkyTop); _skyCache[L.Style] = sky; }
-            Wq(p, 0f, 17f, 52f, 170f, 40f, Mats.Unlit(Color.white, sky));
-        }
-
+        // the sky is one dome round the whole map (ApplyMapAir)
         switch (L.Style)
         {
             case 1: BuildShkoder(p, L, rng); break;
@@ -382,6 +427,7 @@ public partial class Game3D
         Material lamp = Mats.Unlit(new Color(1f, 0.80f, 0.42f));
         Material cord = Mats.Unlit(new Color(0.9f, 0.7f, 0.3f));
         if (L.Style != 0) Bx(p, PrimitiveType.Cylinder, 0f, wireY, 7.2f, 0.02f, 14f, 0.02f, cord, "Wire").transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+        AddLanternLights(p, wireY, L.Style == 0);
         for (int i = -4; i <= 4; i++)
         {
             if (i == 0) continue;
@@ -421,11 +467,11 @@ public partial class Game3D
             new Color(0.85f, 0.65f, 0.65f), new Color(0.72f, 0.90f, 0.75f), new Color(0.86f, 0.74f, 0.92f)
         };
         for (int i = 0; i < ang.Length; i++)
-            BuildSideTable(root.transform, Polar(ang[i], 5.5f, 0f), ang[i] + 40f * (i % 2 == 0 ? 1f : -1f), seats[i], felts[i], rugs[i], rng);
+            BuildSideTable(root.transform, Polar(ang[i], 4.9f, 0f), ang[i] + 40f * (i % 2 == 0 ? 1f : -1f), seats[i], felts[i], rugs[i], rng);
 
         // pots with plants flanking the far seat and behind the player
         float[] pa = { 68f, 112f, 248f, 292f };
-        for (int i = 0; i < pa.Length; i++) BuildPlant(root.transform, Polar(pa[i], 6.6f, 0f), rng);
+        for (int i = 0; i < pa.Length; i++) BuildPlant(root.transform, Polar(pa[i], 6.2f, 0f), rng);
     }
 
     void BuildPlant(Transform p, Vector3 pos, System.Random rng)
@@ -450,11 +496,16 @@ public partial class Game3D
         Transform w = t.transform;
         Material wood = Mats.Lit(new Color(0.22f, 0.13f, 0.08f), 0.3f), woodDark = Mats.Lit(new Color(0.16f, 0.09f, 0.06f), 0.45f);
 
-        Prim.FlatQuad(w, new Vector3(0f, 0.014f, 0f), 4.8f, 4.8f, rugTint, Theme.Rug, true).name = "SideRug";
-        Bx(w, PrimitiveType.Cylinder, 0f, 0.43f, 0f, 0.45f, 0.43f, 0.45f, wood, "Pedestal");
-        Bx(w, PrimitiveType.Cylinder, 0f, 0.03f, 0f, 1.3f, 0.03f, 1.3f, wood, "Base");
-        Bx(w, PrimitiveType.Cylinder, 0f, 0.86f, 0f, 2.0f, 0.08f, 2.0f, woodDark, "Rim");
-        Prim.FlatQuad(w, new Vector3(0f, 0.943f, 0f), 2.0f, 2.0f, Color.white, Theme.Ring, true).name = "RimKilim";
+        Prim.FlatQuad(w, new Vector3(0f, 0.014f, 0f), 4.8f, 4.8f, new Color(rugTint.r * 0.62f, rugTint.g * 0.62f, rugTint.b * 0.62f, 1f), Theme.Rug, true).name = "SideRug";
+        // the same turned table as the main one, narrower (radius 1 m instead of 2.5 m)
+        bool model = PropModels.Spawn("PokerTable", w, Vector3.zero, Quaternion.identity, new Vector3(0.4f, 1f, 0.4f), TablePalette(wood, woodDark)) != null;
+        if (!model)
+        {
+            Bx(w, PrimitiveType.Cylinder, 0f, 0.43f, 0f, 0.45f, 0.43f, 0.45f, wood, "Pedestal");
+            Bx(w, PrimitiveType.Cylinder, 0f, 0.03f, 0f, 1.3f, 0.03f, 1.3f, wood, "Base");
+            Bx(w, PrimitiveType.Cylinder, 0f, 0.86f, 0f, 2.0f, 0.08f, 2.0f, woodDark, "Rim");
+        }
+        Prim.FlatQuad(w, new Vector3(0f, model ? 0.9445f : 0.943f, 0f), 2.0f, 2.0f, Color.white, Theme.Ring, true).name = "RimKilim";
         Bx(w, PrimitiveType.Cylinder, 0f, 0.87f, 0f, 1.78f, 0.08f, 1.78f, Mats.Lit(feltColor, 0.1f), "Felt");
 
         // the cards in the middle: a flop, and a pot of chips

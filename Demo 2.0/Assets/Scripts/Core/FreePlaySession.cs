@@ -143,14 +143,40 @@ namespace PokerDemo.Core
 
             ActivePlayers = active.ToArray();
             HandNumber++;
+            _booked = false;
             Current = new HoldemHand(seats, string.Join(" ", board.ToArray()), sb, bb, SmallBlind, BigBlind, first);
             return Current;
+        }
+
+        bool _booked;        // the finished hand's stacks are already copied back
+
+        /// <summary>
+        /// The human buys something at the table (a glass of tea, a cigarette). During a hand the chips come from the stack
+        /// behind, never from a bet. Never takes the last chip: with nothing left the player would be out (or all in).
+        /// </summary>
+        public bool HumanPay(int amount)
+        {
+            if (amount <= 0) return false;
+            Player me = Players[0];
+            bool seated = Current != null && ActivePlayers != null && ActivePlayers.Length > 0 && ActivePlayers[0] == 0;
+            if (seated && !_booked)
+            {
+                Seat seat = Current.Seats[0];
+                if (seat.Stack <= amount) return false;
+                seat.Stack -= amount;
+                return true;
+            }
+            if (me.Stack <= amount) return false;
+            me.Stack -= amount;
+            if (seated) Current.Seats[0].Stack = me.Stack;        // the table still shows the finished hand
+            return true;
         }
 
         /// <summary>Copies the final stacks of a completed hand back to the players.</summary>
         public void FinishHand()
         {
             if (Current == null || !Current.IsComplete) return;
+            _booked = true;
             for (int i = 0; i < ActivePlayers.Length; i++)
                 Players[ActivePlayers[i]].Stack = Current.Seats[i].Stack;
         }

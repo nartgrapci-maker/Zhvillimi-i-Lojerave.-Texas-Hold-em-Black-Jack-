@@ -279,6 +279,9 @@ public static class SuitTextures
         }
     }
 
+    /// <summary>True if (u, v) in -1..1 lies inside the suit symbol (used to paint the card faces).</summary>
+    public static bool Contains(CardSuit suit, float u, float v) { return Inside(suit, u, v); }
+
     public static Texture2D Get(CardSuit suit)
     {
         int index = (int)suit;

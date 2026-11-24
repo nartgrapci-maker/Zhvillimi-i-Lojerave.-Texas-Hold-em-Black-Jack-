@@ -95,5 +95,79 @@ namespace PokerDemo.Tests
             }
             Assert.Greater(last, first, "Blinds should rise as hands are played");
         }
+
+        [Test]
+        public void HumanPay_TakesFromTheStackBehind_AndTheHandStaysLegal()
+        {
+            int paid = 0;
+            for (int seed = 1; seed <= 40; seed++)
+            {
+                var session = new FreePlaySession(seed);
+                int total = TotalChips, guard = 0;
+                while (!session.IsOver && guard++ < 200)
+                {
+                    HoldemHand hand = session.NextHand();
+                    int steps = 0;
+                    while (!hand.IsComplete)
+                    {
+                        Assert.Less(steps++, 300);
+                        int pot = hand.Pot;
+                        if (session.HumanPay(5)) { total -= 5; paid++; }
+                        Assert.AreEqual(pot, hand.Pot, "Paying must not touch the bets");
+                        Assert.IsFalse(hand.Seats[0].IsHuman && hand.Seats[0].Stack == 0 && !hand.Seats[0].AllIn, "Paying took the last chip");
+                        PlayerAction action = SmartBot.Decide(hand, hand.Actor, session.Rng);
+                        Assert.IsNull(hand.Validate(action), "Illegal action after paying (seed " + seed + "): " + hand.Validate(action));
+                        hand.Apply(action);
+                    }
+                    if (session.HumanPay(5)) { total -= 5; paid++; }      // after the showdown, before the stacks are booked
+                    session.FinishHand();
+                    if (session.HumanPay(5)) { total -= 5; paid++; }      // and between two hands
+                    session.FinishHand();                                  // booking twice must not give it back
+                    Assert.AreEqual(total, session.TotalChips(), "Chips were created or lost (seed " + seed + ")");
+                }
+            }
+            Assert.Greater(paid, 100);
+        }
+
+        [Test]
+        public void HumanPay_NeverTakesTheLastChips()
+        {
+            var session = new FreePlaySession(1);
+            session.Players[0].Stack = 5;
+            Assert.IsFalse(session.HumanPay(5));
+            session.Players[0].Stack = 6;
+            Assert.IsTrue(session.HumanPay(5));
+            Assert.AreEqual(1, session.Players[0].Stack);
+        }
+
+        [Test]
+        public void BlackjackPay_KeepsTheBetCovered()
+        {
+            for (int seed = 1; seed <= 200; seed++)
+            {
+                var table = new BlackjackTable(seed);
+                var rng = new Random(seed);
+                int guard = 0;
+                while (!table.IsBroke && guard++ < 60)
+                {
+                    table.SetBet(10 * rng.Next(1, 11));
+                    if (rng.Next(2) == 0) table.Pay(5);
+                    Assert.GreaterOrEqual(table.Chips, BlackjackTable.MinBet, "A purchase between rounds must leave enough for a bet");
+                    BlackjackRound round = table.Deal();
+                    Assert.LessOrEqual(round.Bet, table.Chips);
+                    while (!round.IsFinished)
+                    {
+                        if (rng.Next(2) == 0) table.Pay(5);
+                        BlackjackAdvice a = round.Suggest();
+                        if (a == BlackjackAdvice.Double) Assert.IsTrue(round.DoubleDown());
+                        else if (a == BlackjackAdvice.Hit) round.Hit();
+                        else round.Stand();
+                        Assert.LessOrEqual(round.Bet, table.Chips, "The bet must stay covered");
+                    }
+                    table.Finish();
+                    Assert.GreaterOrEqual(table.Chips, 0);
+                }
+            }
+        }
     }
 }

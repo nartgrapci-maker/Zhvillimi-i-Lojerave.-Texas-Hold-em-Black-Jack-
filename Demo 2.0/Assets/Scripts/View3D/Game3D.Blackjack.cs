@@ -30,8 +30,8 @@ public partial class Game3D
     {
         // up to five cards in a row, then a second row
         int row = i / 5, col = i % 5;
-        float z = player ? -1.15f + row * 0.5f : 1.7f - row * 0.5f;
-        return new Vector3(-0.85f + col * 0.56f + row * 0.28f, TableTop + 0.03f + row * 0.004f, z);
+        float z = player ? -1.02f + row * 0.31f : 1.02f - row * 0.31f;
+        return new Vector3(-0.30f + col * CardGap + row * CardGap * 0.5f, CardY + row * 0.004f, z);
     }
 
     void BjResetTable()
@@ -69,13 +69,13 @@ public partial class Game3D
         if (_bjBetShown != bet || _bjBetPile == null)
         {
             if (_bjBetPile != null) Destroy(_bjBetPile);
-            _bjBetPile = bet > 0 ? ChipPile.Build(_tableRoot.transform, bet, new Vector3(1.75f, TableTop + 0.02f, -0.6f), true) : null;
+            _bjBetPile = bet > 0 ? ChipPile.Build(_tableRoot.transform, bet, new Vector3(0.95f, TableTop + 0.003f, -0.45f), true) : null;
             _bjBetShown = bet;
         }
         if (_bjStackShown != stack || _bjStackPile == null)
         {
             if (_bjStackPile != null) Destroy(_bjStackPile);
-            _bjStackPile = stack > 0 ? ChipPile.Build(_tableRoot.transform, stack, StackPos(0), true) : null;
+            _bjStackPile = stack > 0 ? ChipPile.Build(_tableRoot.transform, stack, new Vector3(-0.78f, TableTop + 0.003f, -0.72f), true) : null;
             _bjStackShown = stack;
         }
     }

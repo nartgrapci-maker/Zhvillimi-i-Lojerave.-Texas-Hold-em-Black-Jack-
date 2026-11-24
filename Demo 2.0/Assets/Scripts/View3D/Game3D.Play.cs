@@ -155,7 +155,8 @@ public partial class Game3D
         _betAmount = 0;
         _banner = "";
 
-        _potText = Mats.Text(_tableRoot.transform, "", 0.22f, new Color(1f, 0.92f, 0.5f), PotPos + new Vector3(0f, 0.3f, -0.7f));
+        _potText = Mats.Text(_tableRoot.transform, "", 0.15f, new Color(1f, 0.92f, 0.5f), PotPos + new Vector3(0f, 0.24f, -0.02f));
+        SetLabelLayer(_potText.gameObject);
         _billboards.Add(_potText.transform);
 
         BuildDealerButton();
@@ -176,9 +177,10 @@ public partial class Game3D
         if (_fp == null || _fp.DealerPlayer < 0) return;
         int slot = _fp.DealerPlayer;
         Vector3 pos = DealerPos(slot);
-        var btn = Prim.Make(PrimitiveType.Cylinder, _tableRoot.transform, pos, new Vector3(0.32f, 0.018f, 0.32f), Mats.Lit(Theme.Cream, 0.5f), "DealerButton");
-        TextMesh d = Mats.Text(btn.transform.parent, "D", 0.2f, Theme.Black, pos + new Vector3(0f, 0.025f, 0f));
+        var btn = Prim.Make(PrimitiveType.Cylinder, _tableRoot.transform, pos, new Vector3(0.17f, 0.010f, 0.17f), Mats.Lit(Theme.Cream, 0.5f), "DealerButton");
+        TextMesh d = Mats.Text(btn.transform.parent, "D", 0.105f, Theme.Black, pos + new Vector3(0f, 0.012f, 0f));
         d.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        d.GetComponent<Renderer>().sharedMaterial = CardArt.TextMat();       // hidden by a hand in front of it
         _dealerButton = btn;
     }
 
@@ -199,7 +201,7 @@ public partial class Game3D
     {
         float a = _angles[slot] * Mathf.Deg2Rad;
         var tangent = new Vector3(-Mathf.Sin(a), 0f, Mathf.Cos(a));
-        return Polar(_angles[slot], CardR, TableTop + 0.03f) + tangent * ((k - 0.5f) * 0.56f);
+        return Polar(_angles[slot], CardR, CardY) + tangent * ((k - 0.5f) * CardGap);
     }
 
     CardView MakeHoleCard(int seat, int k)

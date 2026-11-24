@@ -212,6 +212,22 @@ namespace PokerDemo.Core
             Bet = Math.Max(MinBet, Math.Min(MaxAllowedBet, bet / BetStep * BetStep));
         }
 
+        /// <summary>
+        /// The player buys something at the table. The running bet stays covered, and a purchase never leaves too little
+        /// for the smallest bet (or a useless rest in the middle of a round).
+        /// </summary>
+        public bool Pay(int amount)
+        {
+            if (amount <= 0) return false;
+            int rest = Chips - amount - (Current != null ? Current.Bet : 0);
+            bool ok = Current != null ? rest == 0 || rest >= MinBet : rest >= MinBet;
+            if (!ok) return false;
+            Chips -= amount;
+            if (Current != null) Current.AllowDouble = Current.AllowDouble && Chips >= 2 * Current.Bet;
+            else if (Bet > MaxAllowedBet) Bet = MaxAllowedBet;
+            return true;
+        }
+
         public BlackjackRound Deal()
         {
             if (!CanDeal) return null;

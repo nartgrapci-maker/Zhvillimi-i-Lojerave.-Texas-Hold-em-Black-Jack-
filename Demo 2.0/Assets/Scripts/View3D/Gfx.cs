@@ -214,7 +214,8 @@ public static class Gfx
         p.SetValue(target, value, null);
     }
 
-    /// <summary>In URP the camera has an extra component: no post-process anti-aliasing (MSAA already smooths the edges) and no post-processing.</summary>
+    /// <summary>In URP the camera has an extra component: no post-process anti-aliasing (MSAA already smooths the edges);
+    /// post-processing on, for the depth of field that softens the room behind the table, the bloom and the vignette.</summary>
     static void SetupUrpCamera(Camera cam)
     {
         try
@@ -222,11 +223,12 @@ public static class Gfx
             Type t = Type.GetType("UnityEngine.Rendering.Universal.UniversalAdditionalCameraData, Unity.RenderPipelines.Universal.Runtime");
             if (t == null) return;
             Component data = cam.gameObject.GetComponent(t);
+            if (data == null) data = cam.gameObject.AddComponent(t);      // a camera made in code has none until URP adds one
             if (data == null) return;
             PropertyInfo aa = t.GetProperty("antialiasing");
             if (aa != null && aa.CanWrite) aa.SetValue(data, Enum.Parse(aa.PropertyType, "None"), null);
             PropertyInfo pp = t.GetProperty("renderPostProcessing");
-            if (pp != null && pp.CanWrite) pp.SetValue(data, false, null);
+            if (pp != null && pp.CanWrite) pp.SetValue(data, true, null);
         }
         catch (Exception) { }
     }

@@ -16,23 +16,27 @@ public partial class Game3D : MonoBehaviour
     enum Mode { Menu, Level, FreePlay, Tournament, Blackjack, BjFree }
 
     const float TableTop = 0.95f;
-    const float SeatR = 3.0f, CardR = 1.75f, StackR = 2.1f;
-    static readonly Vector3 DeckPos = new Vector3(0.95f, 0.99f, 0.9f);
-    static readonly Vector3 PotPos = new Vector3(0f, TableTop + 0.02f, 1.0f);
+    const float SeatR = 2.08f, CardR = 1.12f, StackR = 1.04f;
+    /// <summary>The table model is 2.6 m in radius; the game's table is this much of it (1.66 m).</summary>
+    const float TableScale = 0.64f;
+    const float CardGap = 0.23f;          // from one card's middle to the next
+    const float CardY = TableTop + 0.006f;
+    static readonly Vector3 DeckPos = new Vector3(0.36f, 0.99f, 0.52f);
+    static readonly Vector3 PotPos = new Vector3(0f, TableTop + 0.005f, 0.40f);
     // the overview camera (menu, and the "from above" view) and the first-person camera at the player's seat
-    static readonly Vector3 CamBase = new Vector3(0f, 5.2f, -6.8f);
-    static readonly Vector3 CamTarget = new Vector3(0f, 1.0f, 0.4f);
+    static readonly Vector3 CamBase = new Vector3(0f, 5.1f, -4.5f);
+    static readonly Vector3 CamTarget = new Vector3(0f, 0.95f, -0.05f);
     const float CamFov = 58f;
     // menu view: over the near half of the table, tilted up ~7 degrees, so the felt fills the bottom fifth of the screen
     // and the lake, the Alps and the castle fill the middle (the banner and the two game cards sit over them)
     static readonly Vector3 MenuCamPos = new Vector3(0f, 1.6f, -1.9f);
     static readonly Vector3 MenuCamTarget = new Vector3(0f, 4.0f, 18f);
     const float MenuFov = 52f;
-    static readonly Vector3 FpPos = new Vector3(0f, 1.66f, -3.05f);
-    static readonly Vector3 FpTarget = new Vector3(0f, 0.93f, 0.25f);
-    // the first-person view is chosen by its HORIZONTAL angle (a monitor-style 100 / 120 / 140 degrees); Unity wants the vertical one
-    static readonly float[] FovChoices = { 100f, 120f, 140f };
-    int _fovIdx = 1;
+    static readonly Vector3 FpPos = new Vector3(0f, 1.74f, -2.40f);
+    static readonly Vector3 FpTarget = new Vector3(0f, 1.00f, 0.25f);
+    // the first-person view is chosen by its HORIZONTAL angle (85 / 92 / 100 degrees: what a person at a screen is used to); Unity wants the vertical one
+    static readonly float[] FovChoices = { 85f, 92f, 100f };
+    int _fovIdx = 0;
     float _yawT, _pitchT, _yawS, _pitchS;        // looking around: where the player wants to look and where the head is now (degrees)
     const float MaxYaw = 140f, MinPitch = -40f, MaxPitch = 60f;
     bool _lookUsed;
@@ -49,6 +53,7 @@ public partial class Game3D : MonoBehaviour
     Color _bg0, _ambient0;
     float _fov0;
     UnityEngine.Rendering.AmbientMode _ambientMode0;
+    bool _fog0;
     GameObject _world, _dyn;
     AudioSource _audio, _music;
     bool _musicOn = true;
@@ -108,7 +113,6 @@ public partial class Game3D : MonoBehaviour
         BuildWorld();
         SetCity(_map);
         BuildHud();
-        BuildFpProps();
         _audio = gameObject.AddComponent<AudioSource>();
         _audio.playOnAwake = false;
         _audio.spatialBlend = 0f;
@@ -119,6 +123,7 @@ public partial class Game3D : MonoBehaviour
         _musicMode = Music.Anthem != null ? 0 : 1;
         ApplyMusic();
         ShowMenu();
+        MaybeStartDevShots();
     }
 
     void Close()
@@ -127,6 +132,7 @@ public partial class Game3D : MonoBehaviour
         StopAllCoroutines();
         if (_cam != null)
         {
+            if (_labelCam != null) { _cam.cullingMask |= 1 << LabelLayer; Destroy(_labelCam.gameObject); }
             if (_camCreated) Destroy(_cam.gameObject);
             else
             {
@@ -138,10 +144,10 @@ public partial class Game3D : MonoBehaviour
                 _cam.orthographic = _orth0;
             }
         }
-        if (_fpRoot != null) Destroy(_fpRoot);
         Smoke.Clear();
         RenderSettings.ambientMode = _ambientMode0;
         RenderSettings.ambientLight = _ambient0;
+        RenderSettings.fog = _fog0;
         Gfx.Restore();
         if (_world != null) Destroy(_world);
         if (_hudRoot != null) Destroy(_hudRoot);
@@ -193,6 +199,7 @@ public partial class Game3D : MonoBehaviour
 
         _ambientMode0 = RenderSettings.ambientMode;
         _ambient0 = RenderSettings.ambientLight;
+        _fog0 = RenderSettings.fog;
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
         RenderSettings.ambientLight = new Color(0.36f, 0.33f, 0.38f);
     }
@@ -205,7 +212,7 @@ public partial class Game3D : MonoBehaviour
             float aspect = _cam != null && _cam.aspect > 0.2f ? _cam.aspect : 16f / 9f;
             float h = FovChoices[_fovIdx] * Mathf.Deg2Rad;
             float v = 2f * Mathf.Atan(Mathf.Tan(h * 0.5f) / aspect) * Mathf.Rad2Deg;
-            return Mathf.Clamp(v, 50f, 120f);
+            return Mathf.Clamp(v, 38f, 100f);
         }
     }
 
@@ -255,7 +262,7 @@ public partial class Game3D : MonoBehaviour
     float Glance()
     {
         for (int i = 1; i < _avatars.Count; i++)
-            if (_avatars[i].TurnOn) return Mathf.Clamp(_avatars[i].transform.position.x / 3f, -1f, 1f);
+            if (_avatars[i].TurnOn) return Mathf.Clamp(_avatars[i].transform.position.x / SeatR, -1f, 1f);
         return 0f;
     }
 
@@ -273,6 +280,7 @@ public partial class Game3D : MonoBehaviour
         Gfx.SetCalm(_paused || WheelOpen || HelpOpen);      // a card covers the room: ~30 fps is plenty
         Gfx.Tick(Time.unscaledDeltaTime);
         if (_cam == null) return;
+        if (DevShotCamera()) { UpdateAtmosphere(); return; }
         float t = Time.time;
         bool fp = FirstPersonNow;
         Vector3 pos, look;
@@ -320,13 +328,22 @@ public partial class Game3D : MonoBehaviour
         // the head turn comes on top of the seat view: a turn around the vertical axis, then a nod
         _cam.transform.rotation = Quaternion.Euler(0f, _yawS, 0f) * _cam.transform.rotation * Quaternion.Euler(-_pitchS, 0f, 0f);
         _cam.fieldOfView = Mathf.Lerp(_cam.fieldOfView, fov, k);
+        UpdateAtmosphere();
 
         // the player's own body is hidden in first person
         if (_avatars.Count > 0 && _avatars[0].FirstPerson != fp) _avatars[0].SetFirstPerson(fp);
 
         if (_fireLight != null) _fireLight.intensity = 1.8f + Mathf.Sin(t * 13f) * 0.25f + Mathf.Sin(t * 7.3f) * 0.2f;
 
-        UpdateHabits();
+        // who sits where and whose turn it is: the players look round the table (AvatarView.Gaze)
+        AvatarView.People.Clear();
+        AvatarView.ActivePerson = -1;
+        for (int i = 0; i < _avatars.Count; i++)
+        {
+            if (_avatars[i] == null) continue;
+            if (_avatars[i].TurnOn) AvatarView.ActivePerson = AvatarView.People.Count;
+            AvatarView.People.Add(_avatars[i].transform.position + Vector3.up * 1.58f);
+        }
 
         // flags and lanterns move in the air
         for (int i = 0; i < _sways.Count; i++)
@@ -340,6 +357,7 @@ public partial class Game3D : MonoBehaviour
 
     void LateUpdate()
     {
+        if (_cam != null && _world != null) { UpdateHabits(); CollectPanels(); }
         if (_cam == null) return;
         for (int i = _billboards.Count - 1; i >= 0; i--)
         {
@@ -424,22 +442,17 @@ public partial class Game3D : MonoBehaviour
         return Mathf.Atan2(-Mathf.Cos(r), -Mathf.Sin(r)) * Mathf.Rad2Deg;
     }
 
-    /// <summary>Where a seat's current bet is piled: beside its cards, clear of the board row and the deck.</summary>
+    /// <summary>Where a seat's current bet is piled: between its cards and the board.</summary>
     Vector3 BetPos(int slot)
     {
         float a = _angles[slot] * Mathf.Deg2Rad;
-        float side = Mathf.Abs(Mathf.Cos(a));              // 1 for the seats left and right of the table
-        float radius = Mathf.Lerp(1.2f, 1.55f, side);
-        float offset = Mathf.Lerp(0.75f, 0.92f, side);
-        var outward = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
-        var tangent = new Vector3(-Mathf.Sin(a), 0f, Mathf.Cos(a));
-        Vector3 p = outward * radius + tangent * offset;
-        p.y = TableTop + 0.02f;
+        Vector3 p = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * 0.82f;        // in front of the seat's cards
+        p.y = TableTop + 0.003f;
         return p;
     }
 
     /// <summary>A seat's chip stack: on the other side of its cards from the bet pile.</summary>
-    Vector3 StackPos(int slot) { return Polar(_angles[slot] - 26f, StackR, TableTop + 0.02f); }
+    Vector3 StackPos(int slot) { return Polar(_angles[slot] - 33f, StackR, TableTop + 0.003f); }
 
     /// <summary>The dealer button sits beside the seat's cards, past the bet pile.</summary>
     Vector3 DealerPos(int slot)
@@ -447,11 +460,11 @@ public partial class Game3D : MonoBehaviour
         float a = _angles[slot] * Mathf.Deg2Rad;
         var outward = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
         var tangent = new Vector3(-Mathf.Sin(a), 0f, Mathf.Cos(a));
-        Vector3 p = outward * 1.7f + tangent * 1.4f;
-        p.y = TableTop + 0.035f;
+        Vector3 p = outward * 1.00f + tangent * 0.56f;
+        p.y = TableTop + 0.012f;
         return p;
     }
-    static Vector3 BoardPos(int i) { return new Vector3((i - 2) * 0.56f, TableTop + 0.03f, 0.05f); }
+    static Vector3 BoardPos(int i) { return new Vector3((i - 2) * (CardGap + 0.01f), CardY, -0.06f); }
 
     void ClearDynamic()
     {
@@ -493,6 +506,7 @@ public partial class Game3D : MonoBehaviour
             Vector3 pos = Polar(_angles[i], SeatR, 0f);
             AvatarView av = AvatarView.Create(_dyn.transform, pos, YawToCenter(_angles[i]), names[i], i);
             av.AutoLife = i > 0;
+            if (i == 0) av.SetLabelHeight(1.10f);          // seen from behind and above: on your own back, clear of your cards and the pot
             _avatars.Add(av);
         }
         SetTeaLevels();

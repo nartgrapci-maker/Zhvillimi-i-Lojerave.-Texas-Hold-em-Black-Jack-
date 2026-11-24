@@ -345,6 +345,28 @@ public partial class Game3D
         return sb.ToString();
     }
 
+    /// <summary>Where the HUD covers the picture, for the names above the players (AvatarView.PlaceLabel).</summary>
+    void CollectPanels()
+    {
+        AvatarView.Panels.Clear();
+        if (_hudRoot == null || !_hudRoot.activeInHierarchy) return;
+        AddPanel(_infoPanel);
+        AddPanel(_tipsPanel);
+        AddPanel(_eqPanel);
+        AddPanel(_boardStrip);
+        if (_topBar != null && _topBar.activeInHierarchy) AvatarView.Panels.Add(Rect.MinMaxRect(0.245f, 0.93f, 0.775f, 1f));
+        if (_lookHint != null && _lookHint.gameObject.activeInHierarchy && _lookHint.text.Length > 0) AvatarView.Panels.Add(Rect.MinMaxRect(0.42f, 0.885f, 0.60f, 0.932f));
+    }
+
+    static readonly Vector3[] _corners = new Vector3[4];
+
+    static void AddPanel(GameObject go)
+    {
+        if (go == null || !go.activeInHierarchy) return;
+        ((RectTransform)go.transform).GetWorldCorners(_corners);          // pixels: the HUD is a screen overlay
+        AvatarView.Panels.Add(Rect.MinMaxRect(_corners[0].x / Screen.width, _corners[0].y / Screen.height, _corners[2].x / Screen.width, _corners[2].y / Screen.height));
+    }
+
     static void FitPanel(GameObject panel, string text, float widthFrac, float maxHeight)
     {
         var rt = (RectTransform)panel.transform;

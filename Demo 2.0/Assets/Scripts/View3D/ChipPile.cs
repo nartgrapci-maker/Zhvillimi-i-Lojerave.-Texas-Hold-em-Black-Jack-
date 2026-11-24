@@ -14,12 +14,15 @@ public static class ChipPile
     };
 
     public const float ChipHeight = 0.03f;
+    /// <summary>A chip is 12 cm across on the table (a card is 20 cm wide).</summary>
+    public const float Scale = 0.6f;
 
     public static GameObject Build(Transform parent, int amount, Vector3 worldPos, bool pop = true)
     {
         var root = new GameObject("Chips " + amount);
         root.transform.SetParent(parent, false);
         root.transform.position = worldPos;
+        root.transform.localScale = Vector3.one * Scale;
 
         int remaining = amount;
         var counts = new int[Values.Length];
@@ -63,7 +66,7 @@ public static class ChipPile
         if (pop)
         {
             var tw = root.AddComponent<Tweener>();
-            tw.Scale(Vector3.one * 0.55f, Vector3.one, 0.22f);
+            tw.Scale(Vector3.one * Scale * 0.55f, Vector3.one * Scale, 0.22f);
         }
         else root.AddComponent<Tweener>();
         return root;
