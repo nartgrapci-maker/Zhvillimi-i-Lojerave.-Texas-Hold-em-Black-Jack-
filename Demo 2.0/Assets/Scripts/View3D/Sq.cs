@@ -98,7 +98,8 @@ public static class Sq
         if (name == "You") return "Ti";
         if (name == "Dealer") return "Krupieri";
         if (name == "Bot") return "Boti";
-        if (name.StartsWith("Bot ")) return "Boti " + name.Substring(4);
+        if (name.StartsWith("Bot "))      // Level 3 names carry the style in English: "Bot A (tight)"
+            return "Boti " + name.Substring(4).Replace("(tight)", "(i ngushtë)").Replace("(loose)", "(i çlirët)").Replace("(aggressive)", "(agresiv)");
         return name;
     }
 
@@ -304,8 +305,17 @@ public static class Sq
             return sb.ToString();
         }
 
-        int best = 0;
-        for (int i = 1; i < h.Seats.Count; i++) if (r.Won[i] > r.Won[best]) best = i;
+        int split = Feedback.SplitWith(h);
+        if (split > 0)
+        {
+            sb.Append("Poti u nda me " + Name(h.Seats[split].Name) + ": të dy keni " + HandName(h, 0) + ". ");
+            sb.Append(r.Net[0] > 0 ? "Fiton " + r.Net[0] + " " + Currency + "." : "Të kthehen " + r.Won[0] + " " + Currency + ".");
+            sb.Append(" Stoku: " + me.Stack + " " + Currency + ".");
+            return sb.ToString();
+        }
+
+        int best = 1;
+        for (int i = 2; i < h.Seats.Count; i++) if (r.Won[i] > r.Won[best]) best = i;
 
         if (r.Won[0] > 0 && r.Net[0] > 0)
         {

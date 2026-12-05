@@ -78,6 +78,27 @@ namespace PokerDemo.Core
             return null;
         }
 
+        /// <summary>
+        /// The opponent the human (seat 0) split the pot with at showdown: same hand strength and both won chips.
+        /// -1 when there was no split.
+        /// </summary>
+        public static int SplitWith(HoldemHand h)
+        {
+            HandResult r = h.Result;
+            if (r == null || r.ByFold || h.Seats[0].Folded || r.Won[0] <= 0) return -1;
+            int mine = Showdown(h, 0);
+            for (int i = 1; i < h.Seats.Count; i++)
+                if (!h.Seats[i].Folded && r.Won[i] > 0 && Showdown(h, i) == mine) return i;
+            return -1;
+        }
+
+        static int Showdown(HoldemHand h, int seat)
+        {
+            var all = new List<Card>(h.Seats[seat].Hole);
+            all.AddRange(h.Board);
+            return HandEvaluator.Evaluate(all);
+        }
+
         /// <summary>The end-of-hand message for the human player (seat 0).</summary>
         public static string HandSummary(HoldemHand h)
         {
@@ -92,8 +113,18 @@ namespace PokerDemo.Core
                 return sb.ToString();
             }
 
-            int best = 0;
-            for (int i = 1; i < h.Seats.Count; i++) if (r.Won[i] > r.Won[best]) best = i;
+            int split = SplitWith(h);
+            if (split > 0)
+            {
+                sb.Append("Split pot with " + h.Seats[split].Name + ": both have " + r.HandNames[0] + ". ");
+                sb.Append(r.Net[0] > 0 ? "You win " + r.Net[0] + "." : "You get " + r.Won[0] + " back.");
+                sb.Append(" Stack: " + me.Stack + ".");
+                return sb.ToString();
+            }
+
+            // the best-paid opponent (starting at seat 0 named your own hand as the winner on a split)
+            int best = 1;
+            for (int i = 2; i < h.Seats.Count; i++) if (r.Won[i] > r.Won[best]) best = i;
 
             if (r.Won[0] > 0 && r.Net[0] > 0)
             {

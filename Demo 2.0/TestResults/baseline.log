@@ -1,0 +1,592 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 21728)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 3052)
+VBCSCompiler prewarm took 39.88 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.5f1 (3ff58d469c8a) revision 4191629'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-Nart doesn't exist
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 16159 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-01T11:30:35Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 24952)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:/Users/Nart/Demo 2.0
+-runTests
+-testPlatform
+EditMode
+-testResults
+C:/Users/Nart/Demo 2.0/TestResults/baseline.xml
+-logFile
+C:/Users/Nart/Demo 2.0/TestResults/baseline.log
+Successfully changed project path to: C:/Users/Nart/Demo 2.0
+C:/Users/Nart/Demo 2.0
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [16896]  Target information:
+
+Player connection [16896]  * "[IP] 10.11.104.85 [Port] 55504 [Flags] 2 [Guid] 2309084884 [EditorId] 2309084884 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-JHUISSU) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [16896] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [16896] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-23428" after 3.3 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+Starting IPC server.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Nart" at "2026-12-01T11:30:50.7152924Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 24952, path: "C:/Program Files/Unity/Hub/Editor/6000.6.5f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-Nart, press Ctrl-C to exit.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              9c746399622a4f119658756fa7207919
+  Correlation Id:          762a21114121a198dcda737a57c1721e
+  External correlation Id: 4830164230096753422
+  Machine Id:              qmIpANq9rUhloYdBaqV0Uo+8gkk=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Nart" (connect: 14.80s, validation: 1.26s, handshake: 0.15s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Nart-notifications" at "2026-12-01T11:30:52.1233631Z"
+[Licensing::Module] Connected to LicensingClient (PId: 24952, launch time: 0.01, total connection time: 16.21s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 1376004441254-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.11
+[Licensing::Module] Licensing Background thread has ended after 16.81s
+[Licensing::Module] Licensing is initialized (took 7.98s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: dc8f12c52e924d76374fee9586b21d31
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.5f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/Nart/Demo 2.0Active build profile path: `Assets/Settings/Build Profiles/Windows.asset`
+Unity Data Store initialise timeout, continuing as client processing.
+Got setting from build profile YAML, name `m_BuildTarget`, value `19`
+Got setting from build profile YAML, name `m_Subtarget`, value `2`
+Refreshing native plugins compatible for Editor in 2.77 ms, found 0 plugins.
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.5f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Nart/Demo 2.0/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2124
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.5f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.5f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.5f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.5f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56428
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.5f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.5f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.003345 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  5.587 seconds
+Domain Reload Profiling: 7043ms
+	BeginReloadAssembly (337ms)
+		CreateAndSetChildDomain (6ms)
+	RebuildCommonClasses (15ms)
+	RebuildNativeTypeToScriptingClass (44ms)
+	initialDomainReloadingComplete (172ms)
+	LoadAllAssembliesAndSetupDomain (884ms)
+		LoadAssemblies (327ms)
+		TypeCache.Refresh (619ms)
+			TypeCache.ScanAssembly (585ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (5591ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (5ms)
+			InitializePlatformSupportModulesInManaged (7ms)
+			BeforeProcessingInitializeOnLoad (268ms)
+			ProcessInitializeOnLoadAttributes (250ms)
+			ProcessInitializeOnLoadMethodAttributes (1671ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 66 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.21.0-pre.2 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.ai.assistant@890548b66362)
+    com.unity.ai.inference@2.6.1 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.ai.navigation@2.0.15 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.ai.navigation@a9c5744fc1de)
+    com.unity.collab-proxy@2.13.6 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.pipeline@0.9.1-exp.1 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.pipeline@363b8bb9e91d)
+    com.unity.visualscripting@1.9.12 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.dt.app-ui@2.2.4 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.dt.app-ui@8606a9847e5b)
+    com.unity.searcher@4.9.5 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.6.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.render-pipelines.universal@2309ae255609)
+    com.unity.test-framework@1.8.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.timeline@6.6.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.timeline@4891807c6bd8)
+    com.unity.ugui@2.6.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.ugui@42f0bd825000)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.render-pipelines.core@285af6b8c83f)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.shadergraph@58bcb150677d)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.burst@2.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.2d.sprite@752945c75a6f)
+    com.unity.mathematics@1.4.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\Nart\Demo 2.0\Library\PackageCache\com.unity.test-framework.performance@54c5bd86aedb)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.11 seconds
+Refreshing native plugins compatible for Editor in 12.26 ms, found 6 plugins.
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Nart/Demo 2.0
+DisplayProgressbar: Compiling Scripts
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll" in favor of "C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll"
+ExitCode: 0 Duration: 3s528ms
+[1286/1695  2s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (3.36 seconds), 1 items updated, 1695 evaluated
+AssetDatabase: script compilation time: 12.960361s
+Begin MonoManager ReloadAssembly
+Total cache size 268420444
+Total cache size after purge 268420444, took 00:00:00.6587336
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 11.90 ms, found 6 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 11.39 ms, found 6 plugins.
+Start HTTP server: port:7800
+Pipeline: Descriptor written to C:\Users\Nart\Demo 2.0\Library\Pipeline\.unity-pipeline-port
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  6.156 seconds
+Domain Reload Profiling: 9734ms
+	BeginReloadAssembly (656ms)
+		DisableScriptedObjects (84ms)
+		CreateAndSetChildDomain (75ms)
+	RebuildCommonClasses (15ms)
+	RebuildNativeTypeToScriptingClass (31ms)
+	initialDomainReloadingComplete (235ms)
+	LoadAllAssembliesAndSetupDomain (2639ms)
+		LoadAssemblies (1172ms)
+		TypeCache.Refresh (937ms)
+			TypeCache.ScanAssembly (890ms)
+		AnalyzeDomain (265ms)
+			BuildScriptInfoCaches (240ms)
+			ResolveRequiredComponents (22ms)
+	FinalizeReload (6158ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (8ms)
+			InitializePlatformSupportModulesInManaged (6ms)
+			BeforeProcessingInitializeOnLoad (399ms)
+			ProcessInitializeOnLoadAttributes (3413ms)
+			ProcessInitializeOnLoadMethodAttributes (687ms)
+			AfterProcessingInitializeOnLoad (8ms)
+		AwakeInstancesAfterBackupRestoration (49ms)
+Starting new worker id: 0 with log in C:/Users/Nart/Demo 2.0/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=00dabd524b12c404aa868167692f0c12): Total: 25.719 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=8521 ms
+		Asset DB Callback time: managed=86 ms, native=166 ms
+		Scripting: domain reloads=1, domain reload time=3753 ms, compile time=12964 ms, other=227 ms
+		Project Asset Count: scripts=2243, non-scripts=5392
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 169.378ms
+	ApplyChangesToAssetFolders: 1.813ms
+	Scan: 409.349ms
+	Collect global state as custom dependencies: 75.227ms
+	CategorizeScriptCompilationAssets: 624.066ms
+	ProcessAssetsWithTransientArtifactChanges: 362.948ms
+	CategorizeAssets: 190.431ms
+	CompileScripts: 12963.615ms
+	ImportOutOfDateAssets: 6237.784ms (6198.521ms without children)
+		ReloadNativeAssets: 0.070ms
+		UnloadImportedAssets: 15.416ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.350ms
+		ImportSchedulerStart: 21.419ms
+	PostProcessAllAssets: 86.689ms
+		MonoPostProcessAllAssets: 86.596ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 29.741ms
+			SyncVS.PostprocessSyncProject 18.500ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 3.845ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 3.522ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.112ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.955ms
+			AssetChangeDetector.OnPostprocessAllAssets 2.123ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.421ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.925ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.593ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.518ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.481ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.381ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.314ms
+	UnloadStreamsBegin: 4.523ms
+	PersistCurrentRevisions: 0.431ms
+	GenerateScriptTypeHashes: 3.020ms
+	GenerateScriptTypeSerializationHashes: 5.039ms
+	Untracked: 4491.932ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.08 seconds
+Scanning for USB devices : 1.344ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Poker dhe Blackjack
+Unloading 107 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 10702 unused Assets / (21.3 MB). Loaded Objects now: 11638.
+Memory consumption went from 0.57 GB to 0.55 GB.
+Total: 86.889200 ms (FindLiveObjects: 1.666000 ms CreateObjectMapping: 1.375800 ms MarkObjects: 66.044800 ms  DeleteObjects: 16.917800 ms)
+
+[Project] Loading completed in 58.508 seconds
+	Project init time: 				57.237 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		11.357 seconds
+		Asset Database init time: 		5.310 seconds
+		Global illumination init time: 	0.005 seconds
+		Assemblies load time: 			7.157 seconds
+		Unity extensions init time: 	0.125 seconds
+		Asset Database refresh time: 	25.720 seconds
+	Scene opening time: 			0.703 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1796124694356,"processId":23428,"projectLoad":58.508325,"projectInit":57.2368124,"templateInit":0.0,"packageManagerInit":11.3572102,"assetDatabaseInit":5.3099809,"globalIlluminationInit":0.004654,"assembliesLoad":7.1572932,"unityExtensionsInit":0.1246542,"assetDatabaseRefresh":25.7197029,"sceneOpening":0.7032059}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1796124694356,"processId":23428,"editorVersion":"6000.6.5f1 (3ff58d469c8a)","branch":"6000.6/staging","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = EditMode
+   targetPlatform = 
+   testNames = null
+   groupNames = null
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+Importing 'GUID: 0000000000000000b000000000000000 - Path: ProjectSettings/EditorBuildSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 0000000000000000b000000000000000' -> (Import Result ID: '21f6deca5d3da833979f24fb3e7cb3de') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=0a89a5c5f492143e0fa186859e17ba6f DependenciesID=551887474350ef48e61f98089fdfeaf8 StaticDependenciesID=c4e9df545a9aa85db8e27da4910e11cf 
+Importing 'GUID: ce815d67f6ac3d448bc8847fe8781d6f - Path: Assets/Resources/Props/TeaMat.mat' with importer (NativeFormatImporter)
+Imported 'GUID: ce815d67f6ac3d448bc8847fe8781d6f' -> (Import Result ID: 'fb47fb0c62dab7739d21f1efe82c5103') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=0e9b7eaa81a8594aead4a4a5e5640937 DependenciesID=5f7eac20134fa8102d9588800a573ab6 StaticDependenciesID=d4498dd98cba17e26268408c21e940a4 
+Importing 'GUID: df465c832b4f83e49a1fa21f49b218bc - Path: Assets/Resources/Props/GlassMat.mat' with importer (NativeFormatImporter)
+Imported 'GUID: df465c832b4f83e49a1fa21f49b218bc' -> (Import Result ID: 'b5181e720e2542f67eff7d9ea4f20228') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=012620aed9cbe021d7513f9afe6a3045 DependenciesID=a50191d8f45c0598c8c367d8205131dd StaticDependenciesID=a2b21c1b268558dcecc7bd66264f2043 
+Refreshing native plugins compatible for Editor in 8.11 ms, found 6 plugins.
+
+Asset Pipeline Refresh (id=23e9d62791c32494399956b789e4c500): Total: 1.214 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=3 (actual=3, local cache=0, cache server=0)
+		Asset DB Process Time: managed=3 ms, native=200 ms
+		Asset DB Callback time: managed=869 ms, native=139 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2243, non-scripts=5392
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 6
+	ApplyChangesToAssetFolders: 0.164ms
+	Scan: 32.250ms
+	Collect global state as custom dependencies: 0.605ms
+	ProcessAssetsWithTransientArtifactChanges: 0.081ms
+	CategorizeAssets: 131.240ms
+	ImportOutOfDateAssets: 23.944ms (0.759ms without children)
+		ImportManagerImport: 20.215ms (3.433ms without children)
+			UpdateCategorizedAssets: 0.102ms
+		ReloadNativeAssets: 0.068ms
+		UnloadImportedAssets: 0.499ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.921ms
+		ImportSchedulerStart: 0.462ms
+	PostProcessAllAssets: 888.404ms
+		XRBuildSystem.XRAssetImported 17.477ms
+		MonoPostProcessAllAssets: 869.837ms
+			AssetPostprocessor.OnPostprocessAllAssets 206.819ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 77.598ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 42.336ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 17.988ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 7.495ms
+			AssetChangedListener.OnPostprocessAllAssets 3.606ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 3.200ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 2.873ms
+			MaterialPostprocessor.OnPostprocessAllAssets 2.865ms
+			SyncVS.PostprocessSyncProject 2.158ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 1.915ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 1.440ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.257ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 1.256ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 1.222ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 1.171ms
+			ModelAssetProcessor.OnPostprocessAllAssets 1.160ms
+			PostProcessor.OnPostprocessAllAssets 0.649ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.594ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.566ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.544ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.512ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.498ms
+			AssetEvents.OnPostprocessAllAssets 0.463ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.424ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.420ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.391ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.390ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.269ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.248ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.171ms
+			TrackSelectedAssetsProcessor.OnPostprocessAllAssets 0.140ms
+	PostAssetChangesProfiler: 121.195ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.426ms
+	UnloadStreamsBegin: 3.440ms
+	PersistCurrentRevisions: 0.411ms
+	UnloadStreamsEnd: 0.079ms
+	Untracked: 11.375ms
+
+Start Indexing on Editor startup
+[Indexing] Starting Initial Indexing for Assets
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/Nart/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.025s, timestamps: [58.554 - 58.579]
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 45 unused Assets / (235.3 KB). Loaded Objects now: 11813.
+Memory consumption went from 0.58 GB to 0.58 GB.
+Total: 38.382200 ms (FindLiveObjects: 0.980400 ms CreateObjectMapping: 0.397600 ms MarkObjects: 36.042200 ms  DeleteObjects: 0.388600 ms)
+
+Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+[INFO ] [relay] relay.startup port=9001 mcpClientPort=9002 editorPid=23428
+[INFO ] [relay] log === RELAY SERVER STARTED === (unity-ai-relay v1.0.12-build.100)
+[INFO ] [relay] log TLS trust: NODE_USE_SYSTEM_CA=on systemCAs=123 bundledCAs=118
+[INFO ] [relay] log Starting relay server...
+[INFO ] [relay] log Command line arguments: ["bun","B:/~BUN/root/relay_win.exe","--relay","--port","9001","--mcp-client-port","9002","--editor-pid","23428","--shutdown-delay","180","--log-dir","C:\\Users\\Nart\\Demo 2.0\\Logs"]
+[INFO ] [relay] log Parsed config: {"port":9001,"mcpClientPort":9002,"editorPid":"23428","shutdownDelaySeconds":180}
+[INFO ] [relay] log Initializing relay components...
+[INFO ] [relay] log Creating RelayEditor...
+[INFO ] [relay] log WebSocket server started
+[INFO ] [relay] log Relay server initialization completed
+[INFO ] [relay] log MCP Client initialized at port: 9002
+[INFO ] [relay] log [shell-env] PATH augmented with shell environment (30 entries)
+[INFO ] [relay] log Unity MCP Relay server started | Port: 9002 | Endpoints: /mcp/start-server, /mcp/stop-server, /mcp/server-status, /mcp/call-tool
+[INFO ] [relay] log Unity client connected with ID: editor-23428-7gsbyc (relay 1.0.12-build.100)
+[INFO ] [relay] connection.established clientId=editor-23428-7gsbyc port=9001
+Request timed out while processing request "https://public-cdn.cloud.unity3d.com/config/production", HTTP error code 0
+.[UnityConnect] Request timed out.
+An error occurred while processing request "https://public-cdn.cloud.unity3d.com/config/production", HTTP error code 299
+.[UnityConnect] An error occurred.
+Saving results to: C:/Users/Nart/AppData/LocalLow/DefaultCompany/Poker dhe Blackjack\TestResults.xml
+Saving results to: C:/Users/Nart/Demo 2.0/TestResults/baseline.xml
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 11814.
+Memory consumption went from 0.58 GB to 0.58 GB.
+Total: 28.821200 ms (FindLiveObjects: 0.855100 ms CreateObjectMapping: 0.344700 ms MarkObjects: 27.044400 ms  DeleteObjects: 0.026200 ms)
+
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@80f691d4262b/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+MonoPathRemapper: Attempts to remap: 86450; Successful remaps: 39372
+Serialized file version minimum: 23, current 23
+Pipeline Server stopped
+[INFO ] [relay] log Shutdown request received from client editor-23428-7gsbyc
+[INFO ] [relay] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
+[INFO ] [relay] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+SUCCESS: The process with PID 19860 (child process of PID 7504) has been terminated.
+ERROR: The process with PID 7504 (child process of PID 23428) could not be terminated.
+Reason: There is no running instance of the task.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Nart-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Nart channel disconnected successfully.
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Shut down.
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000004428, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000005C10, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000004428, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000005C10, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3816
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796124707227,"processId":23428,"allocatedMemory":19806571,"memoryLabels":[{"Default":190901},{"Permanent":15516},{"NewDelete":70117},{"Thread":4197944},{"Manager":36157},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":851070},{"Material":132},{"GfxDevice":55968},{"Animation":952},{"Audio":696},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":16384},{"Input":42840},{"JobScheduler":256},{"TextLib":336},{"Mono":48},{"MonoCode":320},{"ScriptingNativeRuntime":1353512},{"BaseObject":49424},{"Resource":1444},{"Renderer":2504},{"Transform":4685},{"File":4416},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":587753},{"StaticString":3808},{"Utility":2674262},{"Curl":1712},{"PoolAlloc":2840},{"AI":80},{"TypeTree":17269},{"ScriptManager":12656},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":288},{"WebRequest":552},{"VR":49650},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14456},{"Identifiers":7152},{"Gui":128},{"EditorUtility":136041},{"VersionControl":8},{"Undo":931},{"AssetDatabase":8948985},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":40428},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":210},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3202},{"Windowing":456},{"Licensing":1264},{"AssetReference":32},{"IPCStream":32}]}

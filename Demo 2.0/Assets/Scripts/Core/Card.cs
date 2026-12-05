@@ -27,9 +27,9 @@ namespace PokerDemo.Core
         /// <summary>Parses "Js", "10d", "Tc", "Ah" (rank then suit letter c/d/h/s).</summary>
         public static Card Parse(string text)
         {
-            if (string.IsNullOrEmpty(text) || text.Length < 2)
+            string t = text == null ? "" : text.Trim();     // trim first: "  " used to crash with IndexOutOfRange
+            if (t.Length < 2)
                 throw new LevelConfigException("Bad card text: '" + text + "'");
-            string t = text.Trim();
             char suitChar = char.ToLowerInvariant(t[t.Length - 1]);
             string rankText = t.Substring(0, t.Length - 1).ToUpperInvariant();
 
