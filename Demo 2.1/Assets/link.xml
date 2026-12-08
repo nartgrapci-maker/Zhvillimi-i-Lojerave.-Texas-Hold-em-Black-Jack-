@@ -1,0 +1,15 @@
+<!--
+  Types the game reaches only by name or by reflection, so IL2CPP code stripping (always on in WebGL) must keep them:
+  - InputSystemUIInputModule: Game3D.EnsureEventSystem adds it with Type.GetType; without it no UI button can be clicked.
+  - UniversalRenderPipelineAsset: Gfx sets msaaSampleCount, renderScale, shadow settings ... through PropertyInfo.
+  - UniversalAdditionalCameraData: Gfx.SetupUrpCamera finds it with Type.GetType and sets properties by reflection.
+-->
+<linker>
+  <assembly fullname="Unity.InputSystem">
+    <type fullname="UnityEngine.InputSystem.UI.InputSystemUIInputModule" preserve="all"/>
+  </assembly>
+  <assembly fullname="Unity.RenderPipelines.Universal.Runtime">
+    <type fullname="UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset" preserve="all"/>
+    <type fullname="UnityEngine.Rendering.Universal.UniversalAdditionalCameraData" preserve="all"/>
+  </assembly>
+</linker>
