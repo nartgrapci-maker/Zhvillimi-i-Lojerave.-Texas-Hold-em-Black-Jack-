@@ -24,4 +24,4 @@ Komponentët logjikë dhe algoritmikë të projektit:
 - vlera e pritur dhe pot odds për vendimet
 
 ## Ndarja e taskave ne grup
-https://claude.ai/artifact/XXhmbA1nej77RrLmJsDrqe
+https://trello.com/b/XfBByyI2/poker-dhe-blackjack-zhv-i-lojerave
