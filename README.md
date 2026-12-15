@@ -3,6 +3,7 @@
 **Lënda:** PBT 1, Java 2 - Historiku i lojërave
 **Faza:** I - Zbulimi dhe përcaktimi i projektit
 
+**Luaje Lojen:** https://nartgrapci-maker.github.io/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-/
 ## Anëtarët e ekipit
 
 - Nart Grapci - Studenti A
