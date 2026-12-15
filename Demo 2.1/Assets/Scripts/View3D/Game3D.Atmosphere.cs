@@ -16,7 +16,7 @@ public partial class Game3D
     Bloom _bloom;
     Vignette _vignette;
     ColorAdjustments _grade;
-    readonly Dictionary<int, Texture2D> _domeCache = new Dictionary<int, Texture2D>();
+    static readonly Dictionary<int, Texture2D> _domeCache = new Dictionary<int, Texture2D>();
 
     // Names, stacks and the pot are letters in the air: they write no depth, so the blur would take them for the scenery
     // behind them. A second camera draws them on top of the finished (blurred) picture.

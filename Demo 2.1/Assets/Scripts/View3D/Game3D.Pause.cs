@@ -15,7 +15,7 @@ public partial class Game3D
     GameObject _pausePanel, _pauseCard, _sessCard, _askPanel;
     bool _paused;
     float _timeScale0 = 1f;
-    UiBtn _pauseContinue, _pauseNew, _pauseMenu, _pauseQuit, _sessGo, _sessBack, _pRestartMap, _pRestartTour, _askA, _askB;
+    UiBtn _pauseContinue, _pauseNew, _pauseMenu, _pauseQuit, _sessGo, _sessBack, _pRestartMap, _pRestartTour, _askA, _askB, _askX;
     Text _sessText, _pTourText, _askTitle, _askText;
     UnityAction _askOnA, _askOnB;
 
@@ -145,6 +145,7 @@ public partial class Game3D
         _askText.color = new Color(0.96f, 0.9f, 0.78f);
         _askA = NewButton(a, "A", V(0.08f, 0.22f), V(0.92f, 0.36f), delegate { AnswerAsk(_askOnA); }, P, 18);
         _askB = NewButton(a, "B", V(0.08f, 0.05f), V(0.92f, 0.19f), delegate { AnswerAsk(_askOnB); }, S, 18);
+        _askX = NewButton(a, "×", V(0.895f, 0.885f), V(0.98f, 0.98f), delegate { CloseAsk(); }, S, 16);      // like Esc: back to whatever was open
         _askPanel.SetActive(false);
     }
 

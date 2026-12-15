@@ -105,7 +105,7 @@ public static class Sq
 
     // every woman in the game: the tour (Lule, Rozafa, Drita, Vjollca, Teuta, Klea, Mrika), free play (Elira), the other
     // tables, and the Core's fallback name (Lena). Anyone not listed is drawn as a man.
-    static readonly HashSet<string> Women = new HashSet<string> { "Rozafa", "Drita", "Vjollca", "Teuta", "Elira", "Lule", "Klea", "Mrika", "Lena" };
+    static readonly HashSet<string> Women = new HashSet<string> { "Rozafa", "Drita", "Vjollca", "Teuta", "Elira", "Lule", "Klea", "Mrika", "Lena", "Albulena", "Merita" };
 
     public static bool IsFemale(string name) { return name != null && Women.Contains(name.Trim()); }
 
@@ -477,6 +477,12 @@ public static class Sq
     public const string MainMenu = "Menuja kryesore";
     public const string RestartMap = "Rifillo hartën", RestartTour = "Rifillo turin";
     public const string TourTitle = "TURI I PLOTË";
+
+    // Blackjack: alone or with bots, asked before the city wheel
+    public const string BjChoiceTitle = "BLACKJACK";
+    public const string BjChoiceBody = "<b>Solo:</b> vetëm ti kundër krupierit.\n\n<b>Kundër botëve:</b> dy lojtarë të tjerë ulen në tavolinë. " +
+                                       "Secili luan dorën e vet kundër krupierit, dhe garoni kush mbledh më shumë lekë.";
+    public const string BjSolo = "Solo", BjVsBots = "Kundër botëve", Ranking = "Renditja";
     public const string NewTour = "Fillo turin e ri";
     public const string Yes = "Po, rifillo";
 

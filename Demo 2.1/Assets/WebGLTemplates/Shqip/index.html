@@ -41,7 +41,7 @@
     <script>
       var canvas = document.querySelector("#unity-canvas");
       var fill = document.querySelector("#fill");
-      var status = document.querySelector("#status");
+      var statusLine = document.querySelector("#status");          // not "status": that is window.status, always a plain string
       var config = {
         dataUrl: "Build/{{{ DATA_FILENAME }}}",
         frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
@@ -57,7 +57,7 @@
         productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
         productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
         // Unity's own warnings (for example "this browser is not supported") as a line under the bar, in place of its English banner
-        showBanner: function (msg, type) { if (type === "error") status.textContent = "Gabim: " + msg; },
+        showBanner: function (msg, type) { if (type === "error") statusLine.textContent = "Gabim: " + msg; },
       };
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         document.querySelector("#status2").textContent = "Loja është bërë për kompjuter me miun; në telefon mund të jetë e ngadaltë.";
@@ -65,7 +65,7 @@
       createUnityInstance(canvas, config, function (progress) {
         var p = Math.round(progress * 100);
         fill.style.width = p + "%";
-        status.textContent = p < 90 ? "Duke u ngarkuar loja... " + p + "%" : "Duke përgatitur tavolinën...";
+        statusLine.textContent = p < 90 ? "Duke u ngarkuar loja... " + p + "%" : "Duke përgatitur tavolinën...";
       }).then(function (unityInstance) {
         document.querySelector("#loading").style.display = "none";
         var full = document.querySelector("#full");
@@ -73,7 +73,7 @@
         full.onclick = function () { unityInstance.SetFullscreen(1); canvas.focus(); };
         canvas.focus();
       }).catch(function (message) {
-        status.textContent = "Loja nuk u hap: " + message + ". Provo Chrome, Edge ose Firefox të përditësuar.";
+        statusLine.textContent = "Loja nuk u hap: " + message + ". Provo Chrome, Edge ose Firefox të përditësuar.";
       });
     </script>
   </body>

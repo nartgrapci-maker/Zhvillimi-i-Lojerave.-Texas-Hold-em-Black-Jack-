@@ -127,6 +127,7 @@ public partial class Game3D : MonoBehaviour
         ApplyMusic();
         ShowMenu();
         MaybeStartDevShots();
+        MaybeStartSoak();
     }
 
     void Close()
@@ -545,10 +546,10 @@ public partial class Game3D : MonoBehaviour
         _cardUp = false;
     }
 
-    void BuildSeats(string[] names)
+    void BuildSeats(string[] names, float[] angles = null)
     {
         int n = names.Length;
-        _angles = AnglesFor(n);
+        _angles = angles ?? AnglesFor(n);
         _hole = new List<CardView>[n];
         _betPile = new GameObject[n];
         _stackPile = new GameObject[n];

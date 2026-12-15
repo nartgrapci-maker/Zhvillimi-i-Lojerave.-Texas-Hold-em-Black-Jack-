@@ -1,12 +1,14 @@
 # Mësime nga hostimi: Poker dhe Blackjack në web
 
-PBT, hapi 4 (para prezantimit të midterm-it). Data: 2026-12-08.
+PBT, hapi 4 (para prezantimit të midterm-it). Data: 2026-12-08. Përditësuar: 2026-12-15.
+
+**Loja është publike:** https://nartgrapci-maker.github.io/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-/
 
 ## Çfarë hostuam dhe si
 
 - **Çfarë:** ndërtimi WebGL i lojës (Unity 6000.6.5f1, URP, IL2CPP → WebAssembly), me shabllon ngarkimi në shqip (`Assets/WebGLTemplates/Shqip`).
 - **Si:** skedarë statikë në **GitHub Pages**, nga një degë më vete `gh-pages`. Rezerva është **itch.io** (draft ose me fjalëkalim). Hapat janë te [HOSTIMI.md](HOSTIMI.md).
-- **Modeli:** çdo koleg hap linkun dhe luan seancën e vet në shfletuesin e vet. Nuk ka server, llogari, ruajtje apo tavolinë të përbashkët. Gjendja jeton vetëm në memorien e faqes. Rifreskimi i faqes ose **Seancë e re** fillon nga zero.
+- **Modeli:** çdo koleg hap linkun dhe luan seancën e vet në shfletuesin e vet. Nuk ka server, llogari apo tavolinë të përbashkët. E vetmja gjë që ruhet është **Turi i plotë** (poker dhe Blackjack), në vetë shfletuesin e lojtarit (shih pikën 8). Gjithçka tjetër jeton në memorien e faqes dhe fillon nga zero pas rifreskimit ose **Seancë e re**.
 - **Cilësimet e ndërtimit** (`Demo > Ndërto për shfletues (WebGL)`): pa threads, Gzip + *Decompression Fallback* (GitHub Pages nuk dërgon `Content-Encoding`), *Data Caching* aktiv, dhe lista e shader-ave që përdorej edhe për desktop.
 
 ## Çfarë është provuar dhe çfarë jo
@@ -25,10 +27,17 @@ PBT, hapi 4 (para prezantimit të midterm-it). Data: 2026-12-08.
 | Ndërtimi WebGL, prova 5 (Liberation Sans e plotë + fallback) | U EKZEKUTUA: SUKSES. 12.7 MB e ngjeshur. Liberation Regular/Bold (~405 KB secili) dhe Gelasio në raport. Unity i mbajti lidhjet e fallback-ut |
 | `index.html` i gjeneruar nga shablloni shqip (pa tokena `{{{ }}}` të mbetur) | U KONTROLLUA: në rregull |
 | `tools/deploy-webgl.ps1 -Target itch` (zip me `index.html` në rrënjë dhe shtigje `/`) | U EKZEKUTUA: në rregull |
-| `tools/deploy-webgl.ps1` për `gh-pages` (bën commit) | NUK U EKZEKUTUA (vetëm kontroll sintakse) |
+| `tools/deploy-webgl.ps1` për `gh-pages` | U EKZEKUTUA më 2026-12-08: dega `gh-pages` u dërgua në GitHub |
 | `sh tools/headless3d/run.sh` | NUK U EKZEKUTUA: skripti nuk ekziston në repo (OBS-14) |
-| Loja në shfletues (Chrome/Edge/Firefox), zëri, Esc, ekrani i plotë, ndryshimi i madhësisë | NUK U EKZEKUTUA |
-| Publikimi në GitHub Pages / itch.io | NUK U EKZEKUTUA (sipas rregullit: pa push, pa ndryshim cilësimesh) |
+| Publikimi në GitHub Pages | U EKZEKUTUA: faqja hapet dhe loja ngarkohet (kontrolluar sërish më 2026-12-15) |
+| Publikimi në itch.io | NUK U EKZEKUTUA (mbetet rezervë) |
+| Loja në Chrome, me klikime të vërteta të miut: menuja, zgjedhja Solo / Kundër botëve, rrota e qyteteve, ndarja e letrave, pauza | U EKZEKUTUA më 2026-12-15: në rregull |
+| Testet EditMode, 2026-12-15 | U EKZEKUTUA: 23/23 PASS |
+| Testi i gjatë në Windows dhe në Chrome: 235 duar + 25 seanca të reja në secilin | U EKZEKUTUA më 2026-12-15: PASS pas rregullimit të BUG-12 |
+| Memoria dhe shpejtësia në Chrome | U MATËN më 2026-12-15 (shih pikën 10) |
+| Kontroll sigurie i repo-s dhe i faqes | U EKZEKUTUA më 2026-12-15 (shih pikën 11) |
+| Firefox, Safari, Edge, telefona | NUK U EKZEKUTUA |
+| Zëri (me vesh), Esc, ekrani i plotë dhe ndryshimi i madhësisë në shfletues | NUK U EKZEKUTUA |
 
 ## Problemet që gjetëm (simptoma, shkaku, rregullimi ose statusi)
 
@@ -75,11 +84,11 @@ PBT, hapi 4 (para prezantimit të midterm-it). Data: 2026-12-08.
 
 ### 5. Himni dy herë në ndërtim (OBS-10)
 - `Assets/Resources/Music/himni.ogg` dhe `himni.ogg.ogg` janë identikë (i njëjti MD5, 1.16 MB secili). Gjithçka në `Resources` hyn në ndërtim, kështu që shkarkohen dy herë.
-- **Statusi:** OPEN. Fshije `himni.ogg.ogg` nga Unity (Project window). Nuk e fshimë vetë sepse dosja `Demo 2.1` nuk është ende në git dhe fshirja nuk mund të kthehej mbrapsht.
+- **Statusi:** OPEN. Fshije `himni.ogg.ogg` nga Unity (Project window). Mbetet për t'u bërë: kursen ~1.2 MB shkarkim.
 
 ### 6. Shirita (stripping) të IL2CPP dhe refleksioni (OBS-11, rrezik i parandaluar)
 - Kodi gjen `InputSystemUIInputModule` me `Type.GetType`, dhe cilësimet e URP-së me `PropertyInfo`. Në WebGL kodi kalon gjithmonë nga IL2CPP me *code stripping*. Nëse moduli hiqet, asnjë buton UI nuk klikohet.
-- **Statusi:** shtuam `Assets/link.xml` që i ruan këto tipe. Problemi **nuk** u pa në praktikë. Duhet provuar në shfletues.
+- **Statusi:** shtuam `Assets/link.xml` që i ruan këto tipe. Problemi **nuk** u pa në praktikë. Më 2026-12-15 butonat u klikuan në Chrome dhe punojnë.
 
 ### 7. Shikimi me tastierë / me butonin e djathtë është i çaktivizuar (OBS-12)
 - `ProjectSettings: activeInputHandler: 1` (vetëm Input System), por `ReadLookInput()` është brenda `#if ENABLE_LEGACY_INPUT_MANAGER`. Shigjetat, WASD dhe butoni i djathtë nuk kompilohen fare, as në desktop. Tërheqja me miun (LookPad) funksionon, dhe UI-ja premton vetëm atë.
@@ -89,18 +98,41 @@ PBT, hapi 4 (para prezantimit të midterm-it). Data: 2026-12-08.
 - Nuk kishte mënyrë për të nisur nga zero pa rifreskuar faqen. Shtuam **Seancë e re** te karta e pauzës (Esc ose butoni *Menu*). Ajo tregon përmbledhjen (duar poker/blackjack, rezultati neto në lekë), pastaj mbyll `Game3D` dhe hap një të ri. Kështu çdo fushë e instancës (stack, bllinda, botë, zakone, ditar, statistika) rikrijohet.
 - Gjetëm statiket e ndryshueshme: `AvatarView.People/Panels/ActivePerson` (mbushen çdo frame), `Smoke.Live` (pastrohet te `Close`), `Gfx` (kthehet te `Restore`), cache-t e materialeve dhe teksturave (asete që s'ndryshojnë, kontrollohen për `null`). Core (`PokerDemo.Core`) nuk ka gjendje statike që ndryshon.
 - Dy rrjedhje që do të shfaqeshin **vetëm** me rinisjen u rregulluan para se të ndodhnin: kamera e etiketave mbetej në `cameraStack` të kamerës së skenës, dhe `VolumeProfile` i krijuar në kod nuk shkatërrohej.
-- **Ruajtja:** loja nuk ruan asgjë (asnjë `PlayerPrefs` apo skedar). Nuk shtuam ruajtje.
+- **Ruajtja:** Turi i plotë ruhet me `PlayerPrefs` (në web: IndexedDB i shfletuesit) kur nis një hartë dhe pas çdo dore. Herën tjetër loja pyet nëse do ta vazhdosh. Pokeri, Blackjack-u Solo dhe Blackjack-u Kundër botëve kanë secili ruajtjen e vet. Ruhen harta dhe lekët (te Blackjack-u me botë edhe lekët e botëve). Loja e lirë nuk ruhet. Ruajtja humbet nëse lojtari fshin të dhënat e faqes, dhe nuk kalon në një shfletues apo kompjuter tjetër.
+- **Rrjedhja që doli nga testi i gjatë (BUG-12):** çdo **Seancë e re** linte në memorie teksturat, modelet dhe materialet e seancës së vjetër. U rregullua.
 - **Shënim për editorin:** `EnterPlayModeOptions = 3` (pa *domain reload*), kështu që statiket mbeten mes dy Play-ve në editor. Cache-t e kontrollojnë këtë. Nuk gjetëm defekt (OBS-13).
 
 ### 9. Gjendja e repo-s (OBS-15)
 - `.gitignore` është emërtuar saktë (`.gitignore`, jo `.gitignore.txt`) dhe ka `*.slnx` dhe `[Bb]uilds/`, si në `HEAD` ashtu edhe në kopjen lokale.
-- Por dosja është riemërtuar lokalisht `Demo 2.0` → `Demo 2.1` pa commit. `git status` tregon gjithë `Demo 2.0/` si të fshirë dhe `Demo 2.1/` si të pandjekur. Asnjë nga ndryshimet e sotme nuk është ende në git.
+- `Demo 2.1` hyri në git më 2026-12-08 (commit `39f59515`). Fshirja lokale e `Demo 2.0` nuk është ende në commit, prandaj në GitHub duken të dyja dosjet.
+
+### 10. Sa memorie (RAM) kërkon loja
+Matur më 2026-12-15 me ndërtimin publik në Chrome, dritare 1280 × 757, laptop me RTX 4060 dhe 16 GB RAM.
+
+| Çfarë | Sa |
+|---|---|
+| Gjithë Chrome-i me lojën hapur (asnjë skedë tjetër) | 0.61–0.69 GB RAM |
+| Memoria e kartës grafike | ~0.2 GB. Në laptopët pa kartë më vete merret nga RAM-i |
+| **Gjithsej në një laptop pa kartë grafike më vete** (shuma e dyjave, e llogaritur, jo e matur) | **~0.9 GB** |
+| Shpejtësia në tavolinë | ~140 fps në RTX 4060 |
+| Shkarkimi i parë | ~27 MB |
+
+- Memoria e matur brenda lojës në Chrome nuk u rrit gjatë lojës së gjatë: +0.5 MB në 70 duar, 0 MB në 20 seanca të reja.
+- Përfundimi: sipas këtyre matjeve, 8 GB RAM mjaftojnë lirshëm dhe 6 GB mjaftojnë nëse nuk ka shumë skeda të tjera hapur.
+- Në karta të dobëta loja i ul vetë hijet, cilësinë dhe rezolucionin. **Nuk e kemi provuar në një laptop me 6 ose 8 GB apo me grafikë Intel/AMD të integruar.** Atje kufiri pritet të jetë shpejtësia e grafikës, jo RAM-i.
+
+### 11. Kontrolli i sigurisë
+- Test i plotë penetrimi nuk duhet: loja nuk ka server, llogari, bazë të dhënash apo pagesa. U bë një kontroll i shkurtër mbi repo-n dhe faqen tonë.
+- Nuk u gjetën fjalëkalime apo çelësa në skedarët e ndjekur dhe në historinë e git-it. Faqja përdor HTTPS, loja lidhet vetëm me `github.io` dhe nuk vendos cookie.
+- **U rregullua (BUG-13):** një ruajtje e ndryshuar me dorë mund të prishte llogaritjen e lekëve.
+- Lojtari mund ta ndryshojë ruajtjen e vet. Kjo prek vetëm lojën e tij, prandaj e pranojmë.
+- Repo-ja publike tregon email-et e commit-eve, emra përdoruesish të Windows-it në disa log-e dhe dokumentet e PBT-së.
 
 ### Gjëra të kontrolluara pa problem
 - Asnjë `System.Threading`, `Task` apo `async` në kod. Qasje në skedarë ka vetëm te `Game3D.DevShots`, që niset vetëm me argumentin `-devshots` (nuk ekziston në web).
 - Nuk përdoret *pointer lock* (`Cursor.lockState`). Shikimi bëhet me tërheqje, që funksionon njësoj në shfletues.
 - Canvas-i mbush dritaren. Unity ndjek madhësinë e tij, kështu që ndryshimi i madhësisë s'ka nevojë për kod.
-- Esc: në ekran të plotë, shfletuesi e merr Esc-in për të dalë nga ekrani i plotë. Pauza mbetet e arritshme me butonin **Menu**. (Pa provuar në shfletues.)
+- Esc: në ekran të plotë, shfletuesi e merr Esc-in për të dalë nga ekrani i plotë. Pauza hapet me butonin **Menu** (provuar në Chrome më 2026-12-15). Vetë Esc-i nuk është provuar.
 
 ## Çfarë do të bënim ndryshe
 1. Do të provonim një ndërtim WebGL **që në javën e parë**, jo para prezantimit. BUG-04 do të kishte dalë menjëherë.
@@ -130,7 +162,7 @@ Formati: ID · Hapat e riprodhimit · Expected · Actual · Shkaku · Fix · Ret
 - Shkaku: `libAppUITextMateLib.a` (com.unity.dt.app-ui ← com.unity.ai.inference) kërkon embind
 - Fix i provuar: `-lembind` te `PlayerSettings.WebGL.emscriptenArgs` → Retest 2026-12-08 15:20: FAIL (i njëjti gabim). U kthye mbrapsht.
 - Fix: u hoq `com.unity.ai.inference` nga `Packages/manifest.json` (e vetmja që sjell `com.unity.dt.app-ui`)
-- Retest 2026-12-08 15:31: PASS. `Build Finished, Result: Success`, 12.0 MB e ngjeshur. EditMode 23/23 PASS. Statusi: FIXED (loja në shfletues: NOT RUN)
+- Retest 2026-12-08 15:31: PASS. `Build Finished, Result: Success`, 12.0 MB e ngjeshur. EditMode 23/23 PASS. Loja në Chrome 2026-12-15: PASS. Statusi: FIXED
 
 **BUG-05 · Butoni "Dil nga aplikacioni" nuk bën asgjë në shfletues**
 - Hapat: ndërtim WebGL → hap lojën → Esc/Menu → "Dil nga aplikacioni"
@@ -138,7 +170,7 @@ Formati: ID · Hapat e riprodhimit · Expected · Actual · Shkaku · Fix · Ret
 - Actual (nga leximi i kodit): `Application.Quit()` me `webGLCloseOnQuit: 0` → asnjë efekt
 - Shkaku: butoni ishte bërë për desktop
 - Fix: `#if UNITY_WEBGL && !UNITY_EDITOR` fsheh butonin (`Game3D.Pause.cs`)
-- Retest: NOT RUN (kërkon shfletues). Kompilimi me `UNITY_WEBGL`: PASS
+- Retest 2026-12-15 në Chrome: PASS (karta e pauzës nuk e ka më butonin "Dil")
 
 **BUG-06 · Muzika/himni nis para klikimit të parë**
 - Hapat: hap lojën në shfletues, mos kliko
@@ -146,7 +178,7 @@ Formati: ID · Hapat e riprodhimit · Expected · Actual · Shkaku · Fix · Ret
 - Actual (nga leximi i kodit): `_music.Play()` thirret te `Open()`. Shfletuesi e bllokon zërin para gjestit
 - Shkaku: autoplay policy e shfletuesve
 - Fix: `UnlockAudioOnFirstInput()` + `AudioAllowed` te `Game3D.cs` (vetëm WebGL)
-- Retest: NOT RUN (kërkon shfletues). Kompilimi me `UNITY_WEBGL`: PASS
+- Retest: NOT RUN (duhet dëgjuar me vesh në shfletues). Kompilimi me `UNITY_WEBGL`: PASS
 
 **BUG-07 · `Resources.LoadAll("")` ngarkon gjithë Resources në fillim**
 - Hapat: nis lojën. `Music.Anthem` thirret te `Game3D.Open()`
@@ -162,21 +194,21 @@ Formati: ID · Hapat e riprodhimit · Expected · Actual · Shkaku · Fix · Ret
 - Actual (raportuar nga ekipi): pozicioni i tekstit ndryshon
 - Shkaku: `Serif` = `Font.CreateDynamicFontFromOSFont("Georgia", ...)`. WebGL nuk ka fonte sistemi
 - Fix: në WebGL `Resources.Load<Font>("Fonts/Gelasio-Regular")` (metrikë e Georgia-s, OFL), me Bold pranë (`Game3D.Menu.cs`)
-- Retest: kompilimi me `UNITY_WEBGL` PASS. Ndërtimi: shih tabelën. Pamja në shfletues: NOT RUN
+- Retest 2026-12-15 në Chrome: PASS (titujt nuk mbivendosen, rreshtat ndahen si në desktop)
 
 **BUG-09 · "Ekran i plotë" mbulon butonin ♫ (i futur nga shablloni i parë)**
 - Hapat: hap faqen → shiko këndin poshtë-djathtas
 - Expected: butoni ♫ i lojës i dukshëm dhe i klikueshëm
 - Actual: butoni HTML `#full` (right/bottom 10px) qëndronte sipër tij
 - Fix: shirit 36 px mbi canvas me "Ekran i plotë" djathtas. Canvas-i nën të (`Assets/WebGLTemplates/Shqip/index.html`)
-- Retest: NOT RUN në shfletues
+- Retest 2026-12-15 në Chrome: PASS (butoni ♫ është i lirë, "Ekran i plotë" është në shiritin lart)
 
 **BUG-10 · Klikimi i parë te ♫ (ose "Muzika") e fik zërin në vend që ta ndezë**
 - Hapat: hap faqen, mos kliko gjë → kliko ♫
 - Expected: himni nis
 - Actual (nga leximi i kodit): klikimi zgjon zërin dhe njëkohësisht ekzekuton `ToggleMute()` → e heshtur
 - Fix: `AudioJustUnlocked()` (vetëm WebGL) e kthen klikimin e parë në "nis zërin"
-- Retest: kompilimi me `UNITY_WEBGL` PASS. Në shfletues: NOT RUN
+- Retest: kompilimi me `UNITY_WEBGL` PASS. Në shfletues: NOT RUN (duhet dëgjuar me vesh)
 
 **BUG-11 · Simbolet e UI-së mungojnë në shfletues**
 - Hapat: hap lojën në sit → menuja kryesore → shiko butonin e zërit (poshtë-djathtas), mbi banderolë, "LUAJ ›"
@@ -184,13 +216,59 @@ Formati: ID · Hapat e riprodhimit · Expected · Actual · Shkaku · Fix · Ret
 - Actual (pamje nga ekrani): rreth bosh, hapësirë bosh, "LUAJ" pa shigjetë
 - Shkaku: fonti i ngulitur `LegacyRuntime` në ndërtim = Liberation Sans me 332 shenja (u verifikua nga `cmap` brenda `WebGL.data.unityweb`). Në desktop mungesat i plotëson OS-i
 - Fix: në WebGL `Mats.Font` = Liberation Sans e plotë. Gelasio → fallback Liberation Sans. ◆ → ♦ (`ViewKit.cs`, `Game3D.Menu.cs`, `.meta` e fonteve)
-- Retest: kompilimi me `UNITY_WEBGL` PASS. Ndërtimi: shih tabelën. Në shfletues: NOT RUN
+- Retest 2026-12-15 në Chrome: PASS (♫, ♠ ♥ ♣ dhe › duken)
+
+**BUG-12 · Çdo "Seancë e re" lë memorie të zënë**
+- Hapat: `-devsoak` në Windows ose `node tools/soak-web.mjs` në Chrome (luan vetë duar, pastaj hap 25 seanca të reja)
+- Expected: numri i teksturave, modeleve dhe materialeve nuk rritet nga një seancë në tjetrën
+- Actual: +1 teksturë, +25 modele dhe +25 materiale për çdo seancë
+- Shkaku: Unity nuk i liron vetë asetet e krijuara në kod, dhe pastrimi bëhej vetëm kur ndërrohej harta. Veç kësaj, tekstura e qiellit krijohej sërish në çdo seancë, por materiali i saj mbahej përgjithmonë
+- Fix: `Resources.UnloadUnusedAssets()` para seancës së re (`DemoApp.cs`), dhe një cache e përbashkët për qiellin (`Game3D.Atmosphere.cs`)
+- Retest 2026-12-15: PASS në Windows dhe në Chrome, 0 rritje në 20 seanca. Statusi: FIXED
+
+**BUG-13 · Një ruajtje e ndryshuar me dorë mund të prishë lekët**
+- Hapat: ndrysho vlerën e ruajtur të turit në një numër shumë të madh → vazhdo turin
+- Expected: ruajtja e pavlefshme refuzohet
+- Actual (nga leximi i kodit): numri pranohej dhe llogaritjet e lekëve mund të kalonin kufirin e `int`
+- Fix: `TourProgress.TryDecode` refuzon çdo vlerë mbi 1 000 000 lekë
+- Retest 2026-12-15: PASS në një kontroll të veçantë të Core (jo në testet EditMode, jo në shfletues). Statusi: FIXED
+
+**BUG-14 · Emri i lojtarit majtas fshihet pas panelit në tur**
+- Hapat: Blackjack → Kundër botëve → Turi i plotë → shiko lojtarin majtas
+- Expected: emri dhe lekët duken
+- Actual: emri vizatohej nën panelin e informacionit
+- Shkaku: emri shtyhej poshtë nga shiriti i objektivit dhe binte te paneli nën të
+- Fix: dy panelet llogariten si një (`CollectPanels`, `Game3D.Hud.cs`)
+- Retest 2026-12-15 në Chrome: PASS. Statusi: FIXED
+
+**BUG-15 · Përqindja e ngarkimit mbetet 0%**
+- Hapat: hap faqen me cache të zbrazët → shiko tekstin "Duke u ngarkuar loja..."
+- Expected: numri rritet bashkë me shiritin
+- Actual: shiriti lëviz, teksti mbetet 0%. As mesazhet e gabimit nuk shfaqeshin
+- Shkaku: variabla quhej `status`, që në shfletues është `window.status` (gjithmonë tekst i thjeshtë)
+- Fix: u riemërtua `statusLine` (`Assets/WebGLTemplates/Shqip/index.html`)
+- Retest 2026-12-15 në Chrome me lidhje të ngadalësuar: PASS (0% deri 89%, pastaj loja hapet). Statusi: FIXED
+
+**BUG-16 · Turi i Blackjack-ut nuk ruhej**
+- Hapat: Blackjack → Turi i plotë → luaj një raund → rifresko faqen → Turi i plotë
+- Expected: loja pyet nëse do ta vazhdosh turin
+- Actual: turi niste nga e para. Ruajtja ishte bërë vetëm për pokerin
+- Fix: ruajtje më vete për Solo dhe për Kundër botëve (`TourProgress.cs`, `Game3D.Tour.cs`)
+- Retest 2026-12-15 në Chrome, Kundër botëve: PASS (190 lekë dhe lekët e botëve u kthyen pas rifreskimit). Solo: vetëm në simulim (6000 ture), jo me klikime. Statusi: FIXED
+
+**BUG-17 · Tavolina dhe lojtarët mungojnë në një ndërtim WebGL**
+- Hapat: ndërto për Windows → menjëherë pas tij ndërto WebGL nga rreshti i komandës, pa `-buildTarget WebGL`
+- Expected: pamja e njëjtë si në desktop
+- Actual: ndërtimi del me sukses, por tavolina, njerëzit dhe shtëpitë nuk duken
+- Shkaku: kur editori është te një platformë tjetër, ndërtimi heq variante të shader-it URP Lit që i duhen lojës (384 në vend të 576)
+- Fix: `BuildDemo` nuk ndërton nëse platforma aktive nuk është ajo e kërkuar
+- Retest 2026-12-15: PASS. Pa `-buildTarget` ndërtimi ndalet me mesazh. Me të, menjëherë pas një ndërtimi për Windows: 576 variante dhe pamja e plotë në Chrome. Statusi: FIXED
 
 **OBS-16 · `http-server` mban skedarët e vjetër një orë** (`Cache-Control: max-age=3600`). Pas ndërtimit të ri shihet faqja e vjetër. Zgjidhja: `npx http-server -c-1` + Ctrl+F5.
 
 **OBS-10 · Himni i dyfishuar në Resources**: `himni.ogg` = `himni.ogg.ogg` (MD5 `8d9f21336bf64df410cbedbdcaca297b`). Statusi: OPEN. Fshije kopjen në Unity.
 
-**OBS-11 · Stripping i IL2CPP mund të heqë tipet që gjenden me refleksion**: rrezik. Mbrojtja është `Assets/link.xml`. Retest: NOT RUN (klikimi i butonave në shfletues).
+**OBS-11 · Stripping i IL2CPP mund të heqë tipet që gjenden me refleksion**: rrezik. Mbrojtja është `Assets/link.xml`. Retest 2026-12-15 në Chrome: PASS (butonat klikohen).
 
 **OBS-12 · Shikimi me tastierë/butonin e djathtë s'kompilohet** (`activeInputHandler: 1` vs `#if ENABLE_LEGACY_INPUT_MANAGER`). Statusi: OPEN (prek edhe desktopin).
 
@@ -198,4 +276,6 @@ Formati: ID · Hapat e riprodhimit · Expected · Actual · Shkaku · Fix · Ret
 
 **OBS-14 · `tools/headless3d/run.sh` mungon** në repo dhe në historinë e git-it. Kontrolli "ALL OK" nuk mund të ekzekutohej. Në vend të tij u ekzekutuan testet EditMode (23/23). Shënim: fleta PBT9 përmend 28 teste (me `Pbt9BugTests`), por në `Assets/Tests/EditMode` janë vetëm 23.
 
-**OBS-15 · Riemërtimi `Demo 2.0` → `Demo 2.1` pa commit**: gjithë puna e re është jashtë git-it.
+**OBS-15 · Riemërtimi `Demo 2.0` → `Demo 2.1`**: `Demo 2.1` është në git që nga 2026-12-08. Fshirja e `Demo 2.0` mbetet pa commit. Statusi: PJESËRISHT.
+
+**OBS-17 · Mesazhe në konsolën e shfletuesit**: `Can't add component because class 'MeshCollider' doesn't exist!`. Loja nuk përdor fizikë, prandaj këto klasa nuk hyjnë në ndërtim dhe kodi i heq gjithsesi. Nuk prek lojën. Statusi: OPEN, i pranuar.

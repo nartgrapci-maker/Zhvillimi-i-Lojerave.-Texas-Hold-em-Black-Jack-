@@ -147,12 +147,13 @@ namespace PokerDemo.Core
             return up.Rank >= 11 ? 10 : up.Rank;
         }
 
-        public BlackjackAdvice Suggest()
+        public BlackjackAdvice Suggest() { return Advise(Player, Dealer[0], CanDouble); }
+
+        public static BlackjackAdvice Advise(IList<Card> player, Card upCard, bool dbl)
         {
-            int total = BlackjackHand.Total(Player);
-            int up = UpCardValue(Dealer[0]);
-            bool soft = IsSoft(Player);
-            bool dbl = CanDouble;
+            int total = BlackjackHand.Total(player);
+            int up = UpCardValue(upCard);
+            bool soft = IsSoft(player);
 
             if (soft)
             {
@@ -175,7 +176,28 @@ namespace PokerDemo.Core
         }
     }
 
-    /// <summary>Free Blackjack: a chip bankroll, a chosen bet, a 4-deck shoe, one round at a time.</summary>
+    /// <summary>Another player at the Blackjack table: own chips, own bet, own hand against the same dealer.</summary>
+    public class BlackjackBot
+    {
+        public readonly string Name;
+        public readonly double Mistakes;                          // chance per decision to leave basic strategy
+        public readonly List<Card> Cards = new List<Card>();
+        public int Chips = BlackjackTable.StartChips;
+        public int Bet, Net;                                      // Bet 0 = not in this round (out of chips)
+        public bool Done;
+        public BlackjackOutcome Outcome;
+
+        public BlackjackBot(string name, double mistakes) { Name = name; Mistakes = mistakes; }
+
+        public int Total { get { return BlackjackHand.Total(Cards); } }
+        public bool InRound { get { return Bet > 0; } }
+        public bool IsNatural { get { return Cards.Count == 2 && Total == 21; } }
+    }
+
+    /// <summary>
+    /// Free Blackjack: a chip bankroll, a chosen bet, a 4-deck shoe, one round at a time. With bots the order of a round is
+    /// Deal, BotStep until null for each bot, the human's own hand, PlayDealerForBots, Finish.
+    /// </summary>
     public class BlackjackTable
     {
         public const int StartChips = 200;
@@ -191,10 +213,14 @@ namespace PokerDemo.Core
         public int Rounds, Wins, Pushes, Losses, Blackjacks;
         public bool Reshuffled;                    // true when the last Deal() started a fresh shoe
         public BlackjackRound Current;
+        public readonly List<BlackjackBot> Bots = new List<BlackjackBot>();     // empty: you play alone
+        readonly Random _botRng;
 
-        public BlackjackTable(int seed)
+        public BlackjackTable(int seed, params string[] botNames)
         {
             Shoe = new Shoe(new Random(seed), Decks);
+            _botRng = new Random(seed ^ 0x5bd1e995);              // apart from the shoe's: the bots never change which cards come
+            for (int i = 0; i < botNames.Length; i++) Bots.Add(new BlackjackBot(botNames[i], 0.04 + 0.10 * _botRng.NextDouble()));
         }
 
         /// <summary>The highest bet allowed now: at most MaxBet and never more than the chips left (in steps of 10).</summary>
@@ -232,16 +258,77 @@ namespace PokerDemo.Core
         {
             if (!CanDeal) return null;
             Reshuffled = false;
-            if (Shoe.NeedsShuffle) { Shoe.Shuffle(); Reshuffled = true; }
+            if (Shoe.NeedsShuffle || Shoe.Remaining < 20 + 12 * Bots.Count) { Shoe.Shuffle(); Reshuffled = true; }
             if (Bet > MaxAllowedBet) Bet = MaxAllowedBet;
             Current = new BlackjackRound(Shoe, Bet) { AllowDouble = Chips >= 2 * Bet };
+            foreach (BlackjackBot b in Bots)
+            {
+                b.Cards.Clear();
+                b.Net = 0;
+                b.Outcome = BlackjackOutcome.InProgress;
+                // 10 to 40, and never more than about a quarter of what is left
+                b.Bet = b.Chips < MinBet ? 0 : Math.Max(MinBet, Math.Min(MinBet * (1 + _botRng.Next(4)), b.Chips / 4 / BetStep * BetStep));
+                b.Done = !b.InRound;
+                if (!b.InRound) continue;
+                b.Cards.Add(Shoe.Draw());
+                b.Cards.Add(Shoe.Draw());
+                if (b.IsNatural || DealerNatural) b.Done = true;
+            }
             return Current;
+        }
+
+        /// <summary>The dealer's first two cards are 21: the round is over before anybody plays.</summary>
+        public bool DealerNatural { get { return Current != null && BlackjackHand.Total(Current.Dealer.GetRange(0, 2)) == 21; } }
+
+        /// <summary>One decision of a bot: basic strategy from its own cards and the dealer's up card, now and then a mistake. Null when it is done.</summary>
+        public BlackjackAdvice? BotStep(BlackjackBot b)
+        {
+            if (Current == null || b.Done) return null;
+            bool canDouble = b.Cards.Count == 2 && b.Chips >= 2 * b.Bet;
+            BlackjackAdvice a = BlackjackRound.Advise(b.Cards, Current.Dealer[0], canDouble);
+            // a believable mistake: only where the choice is close
+            if (b.Total >= 12 && b.Total <= 16 && _botRng.NextDouble() < b.Mistakes) a = a == BlackjackAdvice.Stand ? BlackjackAdvice.Hit : BlackjackAdvice.Stand;
+            if (a == BlackjackAdvice.Stand) { b.Done = true; return a; }
+            if (a == BlackjackAdvice.Double) { b.Bet *= 2; b.Done = true; }
+            b.Cards.Add(Shoe.Draw());
+            if (b.Total >= 21) b.Done = true;
+            return a;
+        }
+
+        /// <summary>The human's hand can end without the dealer drawing (a bust, a natural); bots still in need the dealer's full hand.</summary>
+        public void PlayDealerForBots()
+        {
+            if (Current == null || !Current.IsFinished || DealerNatural) return;
+            bool waiting = false;
+            foreach (BlackjackBot b in Bots) waiting |= b.InRound && b.Total <= 21 && !b.IsNatural;
+            while (waiting && BlackjackHand.Total(Current.Dealer) < 17) Current.Dealer.Add(Shoe.Draw());
+        }
+
+        void SettleBots()
+        {
+            int d = BlackjackHand.Total(Current.Dealer);
+            foreach (BlackjackBot b in Bots)
+            {
+                if (!b.InRound) continue;
+                if (b.IsNatural && DealerNatural) b.Outcome = BlackjackOutcome.Push;
+                else if (b.IsNatural) b.Outcome = BlackjackOutcome.PlayerBlackjack;
+                else if (DealerNatural) b.Outcome = BlackjackOutcome.DealerBlackjack;
+                else if (b.Total > 21) b.Outcome = BlackjackOutcome.PlayerBust;
+                else if (d > 21 || b.Total > d) b.Outcome = BlackjackOutcome.PlayerWin;
+                else b.Outcome = b.Total == d ? BlackjackOutcome.Push : BlackjackOutcome.DealerWin;
+                b.Net = b.Outcome == BlackjackOutcome.PlayerBlackjack ? b.Bet * 3 / 2
+                      : b.Outcome == BlackjackOutcome.PlayerWin ? b.Bet
+                      : b.Outcome == BlackjackOutcome.Push ? 0 : -b.Bet;
+                b.Chips += b.Net;
+            }
         }
 
         /// <summary>Books the result of the finished round into the bankroll and statistics.</summary>
         public void Finish()
         {
             if (Current == null || !Current.IsFinished) return;
+            PlayDealerForBots();
+            SettleBots();
             Chips += Current.Net;
             Rounds++;
             if (Current.Outcome == BlackjackOutcome.PlayerBlackjack) Blackjacks++;

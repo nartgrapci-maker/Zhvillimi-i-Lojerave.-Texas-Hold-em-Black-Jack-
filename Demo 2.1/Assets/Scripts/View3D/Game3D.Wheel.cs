@@ -202,7 +202,8 @@ public partial class Game3D
             "• Zgjidh <b>bastin</b> dhe ndaj letrat: merr 2 letra, krupieri tregon vetëm njërën nga të tijat.\n" +
             "• <b>Merr letër</b> për t'u afruar te 21, <b>Qëndro</b> kur je mirë, <b>Dyfisho</b> për të dyfishuar bastin dhe marrë vetëm një letër.\n" +
             "• Mbi 21 humbet menjëherë. Krupieri merr letra derisa të ketë të paktën <b>17</b>.\n" +
-            "• <b>Blackjack</b> (As + letër 10 me dy letrat e para) paguan 3:2. Barazimi ta kthen bastin.\n\n" +
+            "• <b>Blackjack</b> (As + letër 10 me dy letrat e para) paguan 3:2. Barazimi ta kthen bastin.\n" +
+            "• Luaj <b>solo</b>, ose <b>kundër botëve</b>: secili ka dorën e vet kundër krupierit.\n\n" +
             "<b>Qytetet dhe turi</b>\nZgjidh një qytet për të luajtur aty, ose bëj <b>turin e plotë</b>: oda e burrave, Shkodër, Berat, Prishtinë, Tiranë, Sarandë dhe Ulqin, njëri pas tjetrit si nivele. Në poker arrij objektivin e lekëve të çdo harte, dhe lekët vijnë me ty në hartën tjetër (turi ruhet); në blackjack arrij qëllimin e lekëve.");
         MText(c, "Keys", V(0.03f, 0.1f), V(0.97f, 0.16f), "Tab / Enter: zgjidh në menu  ·  Esc: pauzë ose kthehu  ·  Tërhiq me miun: shiko përreth tavolinës",
             Mats.Font, 13, FontStyle.Italic, new Color(MCream.r, MCream.g, MCream.b, 0.75f), TextAnchor.MiddleCenter).horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -406,7 +407,7 @@ public partial class Game3D
         }
         if (_wheelPanel == null) return;
         _wheelPoker = poker;
-        _wheelTitle.text = poker ? "POKER TEXAS HOLD'EM" : "BLACKJACK";
+        _wheelTitle.text = poker ? "POKER TEXAS HOLD'EM" : "BLACKJACK · " + (_bjBots ? Sq.BjVsBots : Sq.BjSolo).ToUpperInvariant();
         _wheelPanel.SetActive(true);
         ClearSelection();
     }

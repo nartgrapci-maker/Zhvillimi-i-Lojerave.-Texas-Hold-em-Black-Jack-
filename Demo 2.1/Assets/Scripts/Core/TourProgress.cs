@@ -45,6 +45,7 @@ namespace PokerDemo.Core
         }
 
         const string Version = "v1";
+        const int MaxStack = 1000000;       // far above anything the tour can give: only an edited save has more, and it could overflow the pot
 
         public static string Encode(TourSave s)
         {
@@ -60,8 +61,33 @@ namespace PokerDemo.Core
             if (p.Length != 4 || p[0] != Version) return false;
             int stage, start, stack;
             if (!int.TryParse(p[1], out stage) || !int.TryParse(p[2], out start) || !int.TryParse(p[3], out stack)) return false;
-            if (stage < 0 || stage >= StageCount || start <= 0 || stack <= 0) return false;
+            if (stage < 0 || stage >= StageCount || start <= 0 || stack <= 0 || start > MaxStack || stack > MaxStack) return false;
             save = new TourSave { Stage = stage, StageStartStack = start, Stack = stack };
+            return true;
+        }
+
+        /// <summary>The Blackjack tour: "b1|city|your chips", then the chips of each bot at the table.</summary>
+        public static string EncodeBj(int stage, int chips, params int[] bots)
+        {
+            string s = BjVersion + "|" + stage + "|" + chips;
+            foreach (int b in bots) s += "|" + b;
+            return s;
+        }
+
+        const string BjVersion = "b1";
+
+        /// <summary>As strict as TryDecode. A bot may be out of chips, the player not.</summary>
+        public static bool TryDecodeBj(string text, int botCount, out int stage, out int chips, out int[] bots)
+        {
+            stage = chips = 0;
+            bots = new int[botCount];
+            if (string.IsNullOrEmpty(text)) return false;
+            string[] p = text.Split('|');
+            if (p.Length != 3 + botCount || p[0] != BjVersion) return false;
+            if (!int.TryParse(p[1], out stage) || !int.TryParse(p[2], out chips)) return false;
+            if (stage < 0 || stage >= StageCount || chips < BlackjackTable.MinBet || chips > MaxStack) return false;
+            for (int i = 0; i < botCount; i++)
+                if (!int.TryParse(p[3 + i], out bots[i]) || bots[i] < 0 || bots[i] > MaxStack) return false;
             return true;
         }
     }

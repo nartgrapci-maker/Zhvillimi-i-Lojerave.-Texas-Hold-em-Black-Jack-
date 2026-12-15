@@ -31,6 +31,7 @@ public class DemoApp : MonoBehaviour
     IEnumerator OpenNextFrame()
     {
         yield return null;          // the old Game3D (and a camera it made) is destroyed at the end of the frame it closed in
+        yield return Resources.UnloadUnusedAssets();      // its meshes, materials and textures are not freed with it: they piled up with every new session
         OpenGame();
     }
 

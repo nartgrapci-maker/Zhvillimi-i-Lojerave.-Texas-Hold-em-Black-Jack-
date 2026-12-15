@@ -36,7 +36,7 @@ public static class BuildDemo
     /// For a browser, to put on a free static host (GitHub Pages, itch.io): Builds/WebGL/index.html + Build/ + TemplateData.
     /// No threads (they need COOP/COEP headers a static host does not send), Gzip with the decompression fallback
     /// (GitHub Pages does not send Content-Encoding for .gz/.br files, so the loader unpacks them itself), the Albanian
-    /// template in Assets/WebGLTemplates/Shqip. Command line: Unity -batchmode -quit -projectPath . -executeMethod BuildDemo.BuildWebGL
+    /// template in Assets/WebGLTemplates/Shqip. Command line: Unity -batchmode -quit -buildTarget WebGL -projectPath . -executeMethod BuildDemo.BuildWebGL
     /// </summary>
     [MenuItem("Demo/Ndërto për shfletues (WebGL)")]
     public static void BuildWebGL()
@@ -87,6 +87,20 @@ public static class BuildDemo
 
     static void Build(BuildTarget target, string folder, string fileName, BuildOptions extra = BuildOptions.None)
     {
+        // Building for a platform the editor is not on (WebGL right after a Windows build) strips the URP Lit variants the game needs:
+        // the build succeeds, but the table, the people and the houses are invisible.
+        if (EditorUserBuildSettings.activeBuildTarget != target)
+        {
+            if (Application.isBatchMode)
+            {
+                Debug.LogError("[Demo] Editori është te platforma " + EditorUserBuildSettings.activeBuildTarget + ". Shto te komanda: -buildTarget " + target);
+                EditorApplication.Exit(1);
+                return;
+            }
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildPipeline.GetBuildTargetGroup(target), target);
+            Tell("Projekti po kalon te platforma " + target + ". Kur të mbarojë, zgjidhe edhe një herë të njëjtën komandë te menuja Demo.");
+            return;
+        }
         Prepare();
         string dir = Path.Combine("Builds", folder);
         Directory.CreateDirectory(dir);

@@ -238,9 +238,37 @@ public partial class Game3D
         OnBfDeal();
         yield return new WaitForSecondsRealtime(4f);
         yield return Snap(dir, res + "9_bj_play");
-        StartBjTour();
+        StartBjGame(0);
         yield return new WaitForSecondsRealtime(3f);
         yield return Snap(dir, res + "10_bj_tour");
+        ShowMenu();
+        AskBlackjackKind();
+        yield return new WaitForSecondsRealtime(2f);
+        yield return Snap(dir, res + "11_bj_choice");
+        AnswerAsk(_askOnB);                       // "Kundër botëve"
+        yield return new WaitForSecondsRealtime(2f);
+        yield return Snap(dir, res + "12_bj_bots_wheel");
+        PlayWheel(0);
+        yield return new WaitForSecondsRealtime(3f);
+        yield return Snap(dir, res + "13_bj_bots_bet");
+        for (int round = 0; round < 3; round++)
+        {
+            OnBfDeal();
+            yield return new WaitForSecondsRealtime(3.8f);
+            yield return Snap(dir, res + "14_bj_bots_turn" + round);
+            while (_bjBusy) yield return null;
+            yield return Snap(dir, res + "15_bj_bots_mine" + round);
+            OnBfStand();
+            yield return null;
+            while (_bjBusy) yield return null;
+            yield return new WaitForSecondsRealtime(0.8f);
+            yield return Snap(dir, res + "16_bj_bots_result" + round);
+        }
+        // the longest hand there can be in practice: the cards must stay clear of the chips
+        for (int i = 0; i < 2; i++)
+            while (_hole[i + 2].Count < 8) { _bt.Bots[i].Cards.Add(new Card(2, CardSuit.Hearts)); BjBotCard(i, _hole[i + 2].Count); }
+        yield return new WaitForSecondsRealtime(1.5f);
+        yield return Snap(dir, res + "17_bj_bots_long");
         Application.Quit();
     }
 

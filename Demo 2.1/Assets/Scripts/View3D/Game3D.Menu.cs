@@ -186,7 +186,7 @@ public partial class Game3D
         if (_chipTop == null) _chipTop = ChipTop();
         NewRaw(m, "Vignette", V(0.1f, 0.08f), V(0.9f, 0.56f), _glow, new Color(0f, 0f, 0f, 0.45f), new Rect(0f, 0f, 1f, 1f));
         BuildBanner(m);
-        BuildGameCard(m, V(0.202f, 0.185f), V(0.488f, 0.455f), "<b>BLACKJACK</b>", 27, "Arrij 21 pa e kaluar, kundër dilerit.", false, delegate { OpenWheel(false); });
+        BuildGameCard(m, V(0.202f, 0.185f), V(0.488f, 0.455f), "<b>BLACKJACK</b>", 27, "Arrij 21 pa e kaluar, kundër dilerit.", false, delegate { AskBlackjackKind(); });
         BuildGameCard(m, V(0.519f, 0.185f), V(0.802f, 0.455f), "<b>POKER\nTEXAS\nHOLD'EM</b>", 23, "Ulu në tavolinë me tre lojtarë.", true, delegate { OpenWheel(true); });
         _helpButton = BuildHelpButton(m);
         _menuButtons.Add(_helpButton);
@@ -295,6 +295,7 @@ public partial class Game3D
         {
             into.Add(_askA.B);
             into.Add(_askB.B);
+            into.Add(_askX.B);
         }
         else if (_paused)
         {

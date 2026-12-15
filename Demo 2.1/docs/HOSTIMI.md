@@ -5,7 +5,7 @@
 ## Zgjedhja: GitHub Pages nga dega `gh-pages`
 
 Pse kjo:
-- Repo-ja `nartgrapci-maker/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-` është **publike** (u kontrollua më 2026-12-08), kështu që Pages falas funksionon. Pages nuk është aktivizuar ende.
+- Repo-ja `nartgrapci-maker/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-` është **publike** (u kontrollua më 2026-12-08), kështu që Pages falas funksionon. Pages është aktiv dhe faqja është publike.
 - `Builds/` është në `.gitignore` (me të drejtë), kështu që ndërtimi nuk shkon në `main`. Dega `gh-pages` mban **vetëm** ndërtimin, pa historinë e projektit. Historia e `main` (`.git` ~830 MB) nuk rritet me çdo publikim, siç do të ndodhte me një dosje `docs/` në `main`.
 - Ndërtimi bëhet me Gzip + *Decompression Fallback*. GitHub Pages nuk dërgon `Content-Encoding` për `.gz`, prandaj loader-i i Unity-t i shpaketon vetë skedarët.
 
@@ -20,9 +20,10 @@ https://nartgrapci-maker.github.io/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jac
 ### Hapat
 
 1. **Ndërto** në Unity: menyja `Demo > Ndërto për shfletues (WebGL)`. Rezultati del te `Demo 2.1/Builds/WebGL/`.
+   Nëse Unity ishte te Windows, herën e parë vetëm ndërron platformën: prit të mbarojë dhe zgjidhe komandën edhe një herë.
    Nga rreshti i komandës (me Unity të mbyllur):
    ```powershell
-   & "C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Unity.exe" -batchmode -quit -projectPath "C:\Users\Nart\Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-\Demo 2.1" -executeMethod BuildDemo.BuildWebGL -logFile build-webgl.log
+   & "C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Unity.exe" -batchmode -quit -buildTarget WebGL -projectPath "C:\Users\Nart\Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-\Demo 2.1" -executeMethod BuildDemo.BuildWebGL -logFile build-webgl.log
    ```
 2. **Provo lokalisht.** `index.html` nuk hapet me dopio-klik (`file://`), duhet një server:
    ```powershell

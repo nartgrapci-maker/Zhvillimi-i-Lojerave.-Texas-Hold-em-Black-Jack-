@@ -431,12 +431,11 @@ public partial class Game3D
     {
         AvatarView.Panels.Clear();
         if (_hudRoot == null || !_hudRoot.activeInHierarchy) return;
-        AddPanel(_infoPanel);
+        AddPanel(_infoPanel, _goalPanel);          // the goal bar sits right above it: one panel, or a name pushed out of the bar lands in the info
         AddPanel(_tipsPanel);
         AddPanel(_eqPanel);
         AddPanel(_boardStrip);
         AddPanel(_betPanel);
-        AddPanel(_goalPanel);
         if (_habitBar != null && _habitBar.activeInHierarchy) AvatarView.Panels.Add(Rect.MinMaxRect(0f, 0f, 0.215f, 0.16f));
         if (_topMenu != null) AddPanel(_topMenu.Go);
         if (_lookHint != null && _lookHint.gameObject.activeInHierarchy && _lookHint.text.Length > 0) AvatarView.Panels.Add(Rect.MinMaxRect(0.42f, 0.875f, 0.60f, 0.925f));
@@ -444,11 +443,13 @@ public partial class Game3D
 
     static readonly Vector3[] _corners = new Vector3[4];
 
-    static void AddPanel(GameObject go)
+    static void AddPanel(GameObject go, GameObject above = null)
     {
         if (go == null || !go.activeInHierarchy) return;
         ((RectTransform)go.transform).GetWorldCorners(_corners);          // pixels: the HUD is a screen overlay
-        AvatarView.Panels.Add(Rect.MinMaxRect(_corners[0].x / Screen.width, _corners[0].y / Screen.height, _corners[2].x / Screen.width, _corners[2].y / Screen.height));
+        Vector3 low = _corners[0], high = _corners[2];
+        if (above != null && above.activeInHierarchy) { ((RectTransform)above.transform).GetWorldCorners(_corners); high.y = _corners[2].y; }
+        AvatarView.Panels.Add(Rect.MinMaxRect(low.x / Screen.width, low.y / Screen.height, high.x / Screen.width, high.y / Screen.height));
     }
 
     static void FitPanel(GameObject panel, string text, float widthFrac, float maxHeight)

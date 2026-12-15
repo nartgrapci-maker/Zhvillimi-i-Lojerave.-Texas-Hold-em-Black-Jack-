@@ -50,6 +50,11 @@ public partial class Game3D
         _banner = "";
         for (int i = 0; i < _avatars.Count; i++)
         {
+            _hole[i].Clear();
+            _betPile[i] = null;
+            _stackPile[i] = null;
+            _betShown[i] = -1;
+            _stackShown[i] = -1;
             _avatars[i].SetMood(AvatarView.Mood.Idle);
             _avatars[i].SetTurn(false);
         }
@@ -323,13 +328,15 @@ public partial class Game3D
     // the Blackjack tour: the seven places of the wheel as levels (oda first, then clockwise). In each one you start with the usual chips and
     // must reach the city's goal to move on; go broke and you play that city again.
     static readonly int[] BjTourGoal = { 260, 300, 340, 380, 420, 460, 500 };
-    int _bjStage = -1;           // -1: free Blackjack; 0..3: the city of the tour
+    int _bjStage = -1;           // -1: free Blackjack; 0..6: the city of the tour
     bool _bjStageWon;
 
-    void StartBjFree() { StartBjGame(-1); }
-    void StartBjTour() { StartBjGame(0); }
+    bool _bjBots;                // two bots at the table (chosen on the menu before the wheel)
 
-    void StartBjGame(int stage)
+    void StartBjFree() { StartBjGame(-1); }
+
+    /// <summary>chips and bots: only when a saved tour goes on; otherwise everybody starts with the usual chips.</summary>
+    void StartBjGame(int stage, int chips = BlackjackTable.StartChips, int[] bots = null)
     {
         StopAllCoroutines();
         ClearDynamic();
@@ -341,13 +348,16 @@ public partial class Game3D
         _fp = null;
         _log.Clear();
         _banner = "";
-        _bt = new BlackjackTable(NewSeed());
+        _bt = new BlackjackTable(NewSeed(), BjBotNames()) { Chips = chips, Peak = chips };
+        for (int i = 0; bots != null && i < bots.Length; i++) _bt.Bots[i].Chips = bots[i];
+        if (stage >= 0) SaveBjTour(stage, chips, _bt.Bots.ConvertAll(b => b.Chips).ToArray());
         _br = null;
         _bfHint = false;
         _bjBusy = false;
-        BuildSeats(new string[] { "Ti", "Krupieri" });
+        BuildBjSeats();
         BjResetTable();
         BjSetPiles(0, _bt.Chips);
+        RefreshBjBots(true);
         AddLog("<b>Blackjack i lirë</b>: fillon me " + _bt.Chips + " " + Sq.Currency + ". Zgjidh bastin, pastaj ndaj letrat. " +
                "Çizme me " + BlackjackTable.Decks + " pako. Krupieri qëndron në të gjitha 17-at, Blackjack paguan 3:2.");
         if (stage >= 0)
@@ -391,6 +401,7 @@ public partial class Game3D
         int bet = live ? _br.Bet : 0;
         int stack = live ? _bt.Chips - bet : _bt.Chips;
         BjSetPiles(bet, stack);
+        RefreshBjBots(_bt.Current == null);
     }
 
     IEnumerator BfDealRoutine()
@@ -400,7 +411,8 @@ public partial class Game3D
         AddLog("<b>Raundi " + (_bt.Rounds + 1) + "</b>  (basti " + _br.Bet + ")");
         BfRefreshChips();
         yield return StartCoroutine(BjDealFour(_br.Player, _br.Dealer));
-        BjInfo(_br.Player, _br.Dealer, _br.HoleHidden);
+        BjInfo(_br.Player, _br.Dealer, !_bjHoleRevealed);
+        yield return StartCoroutine(BjBotsPlay());
         if (!_br.HoleHidden) yield return StartCoroutine(BjSync(_br.Player, _br.Dealer, _br.HoleHidden));
         yield return StartCoroutine(BfAfter());
     }
@@ -410,6 +422,8 @@ public partial class Game3D
         BjInfo(_br.Player, _br.Dealer, _br.HoleHidden);
         if (_br.IsFinished)
         {
+            _bt.PlayDealerForBots();
+            yield return StartCoroutine(BjSync(_br.Player, _br.Dealer, false));      // the dealer's cards the bots still needed
             string msg = Sq.BjResult(_br.Outcome, _br.Net, BlackjackHand.Total(_br.Player), BlackjackHand.Total(_br.Dealer));
             int net = _br.Net;
             _bt.Finish();                       // books the result into the chips and the statistics
@@ -427,13 +441,14 @@ public partial class Game3D
             }
             else if (_bt.IsBroke)
                 msg += _bjStage >= 0 ? "\nTë mbaruan lekët. Provo përsëri këtë qytet." : "\nTë mbaruan lekët. Fillo përsëri për një lojë të re.";
+            if (_bjStage >= 0) AfterBjTourRound();
             _banner = msg;
             BjMoods(net);
             BfRefreshChips();
+            BjBotMoods();
         }
         _bjBusy = false;
         RefreshHud();
-        yield break;
     }
 
     bool BfCanAct()
@@ -489,13 +504,14 @@ public partial class Game3D
         else sb.Append("<b>Blackjack i lirë</b>\n");
         sb.Append("Lekë: <b>" + _bt.Chips + "</b>  ·  basti " + _bt.Bet + "\n");
         sb.Append("Fitore " + _bt.Wins + "  ·  humbje " + _bt.Losses);
+        if (_bt.Bots.Count > 0) sb.Append("\n" + BjRanking());
         _infoT.text = sb.ToString();
 
         var tips = new StringBuilder();
         if (_br != null && playing)
         {
             tips.Append("Totali yt: " + BlackjackHand.Total(_br.Player) + (BlackjackRound.IsSoft(_br.Player) ? " (i butë)" : "") + "\n");
-            tips.Append(_br.HoleHidden
+            tips.Append(!_bjHoleRevealed
                 ? "Krupieri tregon: " + Sq.Rank(_br.Dealer[0].Rank) + "\n"
                 : "Totali i krupierit: " + BlackjackHand.Total(_br.Dealer) + "\n");
             if (_bfHint && live)
