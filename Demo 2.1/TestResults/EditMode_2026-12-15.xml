@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="23" result="Passed" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 21:53:03Z" end-time="2026-12-15 21:53:05Z" duration="1.9278863">
+  <test-suite type="TestSuite" id="1000" name="Poker dhe Blackjack" fullname="Poker dhe Blackjack" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-15 21:53:03Z" end-time="2026-12-15 21:53:05Z" duration="1.927886" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1026" name="PokerDemo.Tests.dll" fullname="C:/Users/Nart/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-/Demo 2.1/Library/ScriptAssemblies/PokerDemo.Tests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-15 21:53:03Z" end-time="2026-12-15 21:53:05Z" duration="1.911825" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="3776" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1027" name="PokerDemo" fullname="PokerDemo" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-15 21:53:03Z" end-time="2026-12-15 21:53:05Z" duration="1.911004" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1028" name="Tests" fullname="PokerDemo.Tests" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-15 21:53:03Z" end-time="2026-12-15 21:53:05Z" duration="1.910559" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="FreePlayTests" fullname="PokerDemo.Tests.FreePlayTests" classname="PokerDemo.Tests.FreePlayTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-15 21:53:03Z" end-time="2026-12-15 21:53:05Z" duration="1.876724" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="BlackjackPay_KeepsTheBetCovered" fullname="PokerDemo.Tests.FreePlayTests.BlackjackPay_KeepsTheBetCovered" methodname="BlackjackPay_KeepsTheBetCovered" classname="PokerDemo.Tests.FreePlayTests" runstate="Runnable" seed="1425473977" result="Passed" start-time="2026-12-15 21:53:03Z" end-time="2026-12-15 21:53:04Z" duration="0.077068" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="BlindsRiseDuringASession" fullname="PokerDemo.Tests.FreePlayTests.BlindsRiseDuringASession" methodname="BlindsRiseDuringASession" classname="PokerDemo.Tests.FreePlayTests" runstate="Runnable" seed="1482008002" result="Passed" start-time="2026-12-15 21:53:04Z" end-time="2026-12-15 21:53:04Z" duration="0.039946" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="Bots_AreNotPredictable" fullname="PokerDemo.Tests.FreePlayTests.Bots_AreNotPredictable" methodname="Bots_AreNotPredictable" classname="PokerDemo.Tests.FreePlayTests" runstate="Runnable" seed="2006003670" result="Passed" start-time="2026-12-15 21:53:04Z" end-time="2026-12-15 21:53:04Z" duration="0.003825" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="Deck_DealsFiftyTwoDistinctCards" fullname="PokerDemo.Tests.FreePlayTests.Deck_DealsFiftyTwoDistinctCards" methodname="Deck_DealsFiftyTwoDistinctCards" classname="PokerDemo.Tests.FreePlayTests" runstate="Runnable" seed="1551679280" result="Passed" start-time="2026-12-15 21:53:04Z" end-time="2026-12-15 21:53:04Z" duration="0.004801" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="HumanPay_NeverTakesTheLastChips" fullname="PokerDemo.Tests.FreePlayTests.HumanPay_NeverTakesTheLastChips" methodname="HumanPay_NeverTakesTheLastChips" classname="PokerDemo.Tests.FreePlayTests" runstate="Runnable" seed="150541897" result="Passed" start-time="2026-12-15 21:53:04Z" end-time="2026-12-15 21:53:04Z" duration="0.000666" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="HumanPay_TakesFromTheStackBehind_AndTheHandStaysLegal" fullname="PokerDemo.Tests.FreePlayTests.HumanPay_TakesFromTheStackBehind_AndTheHandStaysLegal" methodname="HumanPay_TakesFromTheStackBehind_AndTheHandStaysLegal" classname="PokerDemo.Tests.FreePlayTests" runstate="Runnable" seed="1384951996" result="Passed" start-time="2026-12-15 21:53:04Z" end-time="2026-12-15 21:53:04Z" duration="0.386139" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="Session_EndsWhenSomeoneIsOut" fullname="PokerDemo.Tests.FreePlayTests.Session_EndsWhenSomeoneIsOut" methodname="Session_EndsWhenSomeoneIsOut" classname="PokerDemo.Tests.FreePlayTests" runstate="Runnable" seed="129282638" result="Passed" start-time="2026-12-15 21:53:04Z" end-time="2026-12-15 21:53:04Z" duration="0.041755" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="Sessions_NeverBreakTheRules" fullname="PokerDemo.Tests.FreePlayTests.Sessions_NeverBreakTheRules" methodname="Sessions_NeverBreakTheRules" classname="PokerDemo.Tests.FreePlayTests" runstate="Runnable" seed="1665864688" result="Passed" start-time="2026-12-15 21:53:04Z" end-time="2026-12-15 21:53:05Z" duration="1.299501" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1010" name="LevelSolutionTests" fullname="PokerDemo.Tests.LevelSolutionTests" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.031934" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1013" name="AllLevels_AreWellFormed" fullname="PokerDemo.Tests.LevelSolutionTests.AllLevels_AreWellFormed" methodname="AllLevels_AreWellFormed" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="1997685946" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.002538" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="Blackjack_HittingOnSeventeen_Busts" fullname="PokerDemo.Tests.LevelSolutionTests.Blackjack_HittingOnSeventeen_Busts" methodname="Blackjack_HittingOnSeventeen_Busts" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="1956586529" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.002936" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="Blackjack_PerfectRun_Is135Chips" fullname="PokerDemo.Tests.LevelSolutionTests.Blackjack_PerfectRun_Is135Chips" methodname="Blackjack_PerfectRun_Is135Chips" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="1903335431" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000613" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="DuplicateCard_IsALevelDefect_NotAPlayerLoss" fullname="PokerDemo.Tests.LevelSolutionTests.DuplicateCard_IsALevelDefect_NotAPlayerLoss" methodname="DuplicateCard_IsALevelDefect_NotAPlayerLoss" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="288801852" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.001238" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="Evaluator_NamesHands" fullname="PokerDemo.Tests.LevelSolutionTests.Evaluator_NamesHands" methodname="Evaluator_NamesHands" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="771355150" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000534" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="Evaluator_Ordering" fullname="PokerDemo.Tests.LevelSolutionTests.Evaluator_Ordering" methodname="Evaluator_Ordering" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="1847764237" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000324" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="Level1_BetBelowMinimumRaise_IsRefused" fullname="PokerDemo.Tests.LevelSolutionTests.Level1_BetBelowMinimumRaise_IsRefused" methodname="Level1_BetBelowMinimumRaise_IsRefused" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="1791818769" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.002631" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="Level1_FoldingPreflop_Fails" fullname="PokerDemo.Tests.LevelSolutionTests.Level1_FoldingPreflop_Fails" methodname="Level1_FoldingPreflop_Fails" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="544256309" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000673" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="Level1_Solution_WinsWithThreeJacks" fullname="PokerDemo.Tests.LevelSolutionTests.Level1_Solution_WinsWithThreeJacks" methodname="Level1_Solution_WinsWithThreeJacks" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="1608549433" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000991" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="Level2_CallingTheRiverBet_LosesToThreeQueens" fullname="PokerDemo.Tests.LevelSolutionTests.Level2_CallingTheRiverBet_LosesToThreeQueens" methodname="Level2_CallingTheRiverBet_LosesToThreeQueens" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="784709901" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000927" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="Level2_OverbettingEarly_LosesEverything" fullname="PokerDemo.Tests.LevelSolutionTests.Level2_OverbettingEarly_LosesEverything" methodname="Level2_OverbettingEarly_LosesEverything" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="1570139221" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000315" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="Level2_Solution_FoldingToTheRiverBet_KeepsSixtyChips" fullname="PokerDemo.Tests.LevelSolutionTests.Level2_Solution_FoldingToTheRiverBet_KeepsSixtyChips" methodname="Level2_Solution_FoldingToTheRiverBet_KeepsSixtyChips" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="930737115" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000350" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="Level3_FlopHasTwelveOuts" fullname="PokerDemo.Tests.LevelSolutionTests.Level3_FlopHasTwelveOuts" methodname="Level3_FlopHasTwelveOuts" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="300679851" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.001147" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="Level3_FoldingTheFlop_Fails" fullname="PokerDemo.Tests.LevelSolutionTests.Level3_FoldingTheFlop_Fails" methodname="Level3_FoldingTheFlop_Fails" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="1517474594" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000445" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="Level3_Solution_CallTheDrawAndWinWithBroadway" fullname="PokerDemo.Tests.LevelSolutionTests.Level3_Solution_CallTheDrawAndWinWithBroadway" methodname="Level3_Solution_CallTheDrawAndWinWithBroadway" classname="PokerDemo.Tests.LevelSolutionTests" runstate="Runnable" seed="2087626656" result="Passed" start-time="2026-12-15 21:53:05Z" end-time="2026-12-15 21:53:05Z" duration="0.000453" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/Nart/AppData/LocalLow/DefaultCompany/Poker dhe Blackjack\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
