@@ -8,7 +8,7 @@ Lojë kartash 3D, e tëra në shqip, që luhet drejt në shfletues. Pa instalim,
 
 <br>
 
-[![Luaj tani](https://img.shields.io/badge/▶%20LUAJ%20TANI-në%20shfletues-c9a24a?style=for-the-badge&labelColor=123d2a)](https://nartgrapci-maker.github.io/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-/)
+<a href="https://nartgrapci-maker.github.io/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-/"><img src="docs/luaj-tani.svg" alt="LUAJ TANI në shfletues" width="460"></a>
 
 ![Versioni](https://img.shields.io/badge/versioni-Demo%202.1-123d2a?style=flat-square)
 ![Unity](https://img.shields.io/badge/Unity-6000.6.5f1-222?style=flat-square&logo=unity)
@@ -736,7 +736,7 @@ Planifikimi dhe detyrat: [tabela në Trello](https://trello.com/b/XfBByyI2/poker
 
 ### Gati për një dorë?
 
-[![Luaj tani](https://img.shields.io/badge/▶%20LUAJ%20TANI-në%20shfletues-c9a24a?style=for-the-badge&labelColor=123d2a)](https://nartgrapci-maker.github.io/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-/)
+<a href="https://nartgrapci-maker.github.io/Zhvillimi-i-Lojerave.-Texas-Hold-em-Black-Jack-/"><img src="docs/luaj-tani.svg" alt="LUAJ TANI në shfletues" width="460"></a>
 
 <sub>Lekët në lojë nuk janë para të vërteta.</sub>
 
