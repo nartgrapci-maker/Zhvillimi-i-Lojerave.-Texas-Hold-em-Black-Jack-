@@ -18,6 +18,8 @@ Lojë kartash 3D, e tëra në shqip, që luhet drejt në shfletues. Pa instalim,
 ![Gjuha](https://img.shields.io/badge/gjuha-shqip-e41e20?style=flat-square)
 ![Testet](https://img.shields.io/badge/testet-23%2F23%20kaluan-2e8b57?style=flat-square)
 
+[![Trello](https://img.shields.io/badge/Trello-tabela%20e%20detyrave-0052cc?style=for-the-badge&logo=trello&logoColor=white)](https://trello.com/b/XfBByyI2/poker-dhe-blackjack-zhv-i-lojerave)
+
 <br>
 
 <img src="docs/screenshots/blackjack.jpg" alt="Tavolina e Blackjack-ut me krupierin dhe dy duar të lojtarit" width="85%">
@@ -36,7 +38,8 @@ Lojë kartash 3D, e tëra në shqip, që luhet drejt në shfletues. Pa instalim,
 **[Butonat](#️-butonat-dhe-kontrollet)** ·
 **[Pyetje](#-pyetje-të-shpeshta)** ·
 **[Arkitektura](#️-arkitektura)** ·
-**[Zhvillimi](#-zhvillimi)**
+**[Zhvillimi](#-zhvillimi)** ·
+**[Trello](#-planifikimi-në-trello)**
 
 </div>
 
@@ -602,6 +605,22 @@ flowchart LR
 
 ---
 
+## 📋 Planifikimi në Trello
+
+I gjithë planifikimi i zhvillimit, detyrat dhe ecuria e tyre mbahen në tabelën Trello:
+
+<div align="center">
+
+[![Hape tabelën në Trello](https://img.shields.io/badge/📋%20HAPE%20TABELËN-Trello-0052cc?style=for-the-badge&logo=trello&logoColor=white)](https://trello.com/b/XfBByyI2/poker-dhe-blackjack-zhv-i-lojerave)
+
+**https://trello.com/b/XfBByyI2/poker-dhe-blackjack-zhv-i-lojerave**
+
+</div>
+
+Aty gjenden backlog-u (Epic → Feature → Task), detyrat sipas javëve dhe kush punon në çfarë.
+
+---
+
 ## 💻 Zhvillimi
 
 <details open>
@@ -708,7 +727,7 @@ Ka edhe një **test qëndrueshmërie** në shfletues (`tools/soak-web.mjs`): lua
 | [`10-Week-Plan.docx`](10-Week-Plan.docx) | Plani 10-javor |
 | [`Trailer/`](Trailer) | Traileri i lojës |
 
-Ndarja e detyrave: [Trello](https://trello.com/b/XfBByyI2/poker-dhe-blackjack-zhv-i-lojerave).
+Planifikimi dhe detyrat: [tabela në Trello](https://trello.com/b/XfBByyI2/poker-dhe-blackjack-zhv-i-lojerave).
 </details>
 
 ---
