@@ -19,7 +19,6 @@
 7. [Publikimi në web](#publikimi-në-web)
 8. [Testimi](#testimi)
 9. [Dokumentet e lëndës (PBT)](#dokumentet-e-lëndës-pbt)
-10. [Ekipi](#ekipi)
 
 ---
 
@@ -171,21 +170,6 @@ Ka edhe një test qëndrueshmërie në shfletues (`tools/soak-web.mjs`) që e lu
 | [`Trailer/`](Trailer) | Traileri i lojës |
 
 Ndarja e detyrave: [tabela në Trello](https://trello.com/b/XfBByyI2/poker-dhe-blackjack-zhv-i-lojerave).
-
-## Ekipi
-
-| Anëtari | Roli |
-|---|---|
-| **Nart Grapci** | Game Design, Architecture & Interaction |
-| **Arlind Hyseni** | Logic, Algorithm & Software |
-| **Enis Kraja** | QA & Project |
-
-<sub>Rolet sipas dokumentit PBT 2. Roli QA & Project është ndërruar sipas javëve.</sub>
-
-**Lënda:** Zhvillimi i Lojërave
-**Profesori / Asistenti:** _plotëso_
-**Universiteti:** _plotëso_
-**Viti akademik:** _plotëso_
 
 ---
 
